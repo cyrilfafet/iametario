@@ -36,14 +36,6 @@ export default function Formations() {
 
         {/* En-tête */}
         <div className="mb-14 flex flex-col md:flex-row md:items-center gap-8">
-          <div className="flex-1">
-            <p className="text-xs uppercase tracking-widest text-zinc-400 mb-5">Cours de mix</p>
-            <p className="text-zinc-600 text-base leading-relaxed">
-              Fort de plus de 1500 DJ sets d'expérience, j'ai compris qu'être DJ, c'est de la technique, de l'analyse,
-              et de la psychologie. Après avoir accompagné plusieurs DJ qui vivent aujourd'hui de leur passion,
-              j'ai décidé de transmettre mes connaissances et d'initier davantage de monde à cet univers.
-            </p>
-          </div>
           <div className="flex-shrink-0 md:w-56">
             <img
               src="/formations-portrait.jpg"
@@ -51,6 +43,14 @@ export default function Formations() {
               className="w-full md:w-56 rounded-2xl object-cover object-top"
               style={{ aspectRatio: "3/4", maxHeight: 280 }}
             />
+          </div>
+          <div className="flex-1">
+            <p className="text-xs uppercase tracking-widest text-zinc-400 mb-5">Cours de mix</p>
+            <p className="text-zinc-600 text-base leading-relaxed">
+              Fort de plus de 1500 DJ sets d'expérience, j'ai compris qu'être DJ, c'est de la technique, de l'analyse,
+              et de la psychologie. Après avoir accompagné plusieurs DJ qui vivent aujourd'hui de leur passion,
+              j'ai décidé de transmettre mes connaissances et d'initier davantage de monde à cet univers.
+            </p>
           </div>
         </div>
 
