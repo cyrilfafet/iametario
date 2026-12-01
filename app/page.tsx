@@ -308,7 +308,7 @@ export default function Artist() {
         </div>
 
         {/* Bio */}
-        <p className="text-zinc-500 text-sm md:text-base leading-relaxed max-w-4xl mt-6 md:mt-8 text-center">
+        <p className="text-zinc-500 text-sm md:text-base leading-relaxed max-w-4xl mt-6 md:mt-8 text-center" style={{ background: "rgba(245,239,228,0.80)", backdropFilter: "blur(6px)", WebkitBackdropFilter: "blur(6px)", borderRadius: 16, padding: "24px 32px" }}>
           <span style={{color: '#111111', fontSize: '1.25rem', fontWeight: 800}}>Une décennie d'expérience, plus de 1500 sets.</span>
           <br /><br />
           <span dangerouslySetInnerHTML={{__html: t.bio.p1}} />
