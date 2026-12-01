@@ -86,7 +86,7 @@ export default function Formations() {
           </div>
           <div className="px-6 py-5 flex items-center justify-between">
             <div>
-              <p className="text-sm font-semibold text-zinc-900">50€ / heure</p>
+              <p className="text-sm font-semibold text-zinc-900">40€ / heure</p>
               <p className="text-xs text-zinc-400 mt-0.5">Tarif dégressif à partir de 4h</p>
             </div>
           </div>
