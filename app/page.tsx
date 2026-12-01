@@ -223,8 +223,8 @@ export default function Artist() {
 
         {/* Images gauche */}
         <div className="hidden md:flex absolute left-0 top-[8vh] h-[55vh] items-center pointer-events-none">
-          <img src="/clubmed.png" className="w-107 grayscale opacity-50 -mt-30 -ml-20" />
-          <img src="/color_dole.png" className="w-80 grayscale opacity-50 -mt-10 -ml-74" />
+          <img src="/clubmed.png" className="w-107 grayscale opacity-80 -mt-30 -ml-20" />
+          <img src="/color_dole.png" className="w-80 grayscale opacity-80 -mt-10 -ml-74" />
           <div
             className="w-80 h-80 -mt-10 -ml-19 flex-shrink-0"
             style={{
@@ -235,7 +235,7 @@ export default function Artist() {
               WebkitMaskRepeat: "no-repeat",
               maskRepeat: "no-repeat",
               filter: "grayscale(1)",
-              opacity: 0.5,
+              opacity: 0.8,
             }}
           >
             <video
@@ -261,7 +261,7 @@ export default function Artist() {
               WebkitMaskRepeat: "no-repeat",
               maskRepeat: "no-repeat",
               filter: "grayscale(1)",
-              opacity: 0.5,
+              opacity: 0.8,
             }}
           >
             <video
@@ -273,7 +273,7 @@ export default function Artist() {
               className="w-full h-full object-cover"
             />
           </div>
-          <img src="/soireeibiza1.png" className="w-80 grayscale opacity-50 -mt-30 -mr-0" />
+          <img src="/soireeibiza1.png" className="w-80 grayscale opacity-80 -mt-30 -mr-0" />
         </div>
 
         {/* Photo + Logo */}
