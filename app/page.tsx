@@ -212,7 +212,7 @@ export default function Artist() {
           "radial-gradient(ellipse 80% 90% at 90% 80%, rgba(201,169,110,0.08) 0%, transparent 65%)",
           "radial-gradient(ellipse 100% 70% at 50% 110%, rgba(224,213,197,0.25) 0%, transparent 55%)",
           "linear-gradient(to bottom, rgba(245,239,228,0) 0%, rgba(245,239,228,0) 65%, rgba(245,239,228,1) 100%)",
-          "url(/bannieretest.jpg)",
+          "url(/Golden%20Sunset%20Boardwalk%20Seascape.png)",
         ].join(", "),
         backgroundSize: "100% 100%, 100% 100%, 100% 100%, 100% 50vh, 100% 50vh",
         backgroundPosition: "0 0, 0 0, 0 0, center top, center top",
