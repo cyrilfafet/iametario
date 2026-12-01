@@ -91,6 +91,7 @@ function YouTubeCard({ videoId, active }: { videoId: string; active: boolean }) 
       />
     </div>
   );
+}
 
 function InstagramCard({ shortcode }: { shortcode: string }) {
   return (
