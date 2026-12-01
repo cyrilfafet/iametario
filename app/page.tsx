@@ -91,6 +91,21 @@ function YouTubeCard({ videoId, active }: { videoId: string; active: boolean }) 
       />
     </div>
   );
+
+function InstagramCard({ shortcode }: { shortcode: string }) {
+  return (
+    <div style={{ height: 150, overflow: "hidden" }}>
+      <iframe
+        src={`https://www.instagram.com/p/${shortcode}/embed/captioned/`}
+        width="100%"
+        height="400"
+        frameBorder="0"
+        scrolling="no"
+        allowTransparency
+        style={{ display: "block", marginTop: -60, border: "none", pointerEvents: "auto" }}
+      />
+    </div>
+  );
 }
 
 export default function Artist() {
@@ -407,6 +422,10 @@ export default function Artist() {
           {
             type: "Interview", color: "#f472b6", title: "E-Tario @ Fun Radio Bourgogne", subtitle: "2026",
             content: (active: boolean) => <VideoCard src="https://pub-23c7de8a0b4249ae88f17836c36cce74.r2.dev/videos/interview-fun-radio-part1.mp4" active={active} objectPosition="center center" />,
+          },
+          {
+            type: "Instagram", color: "#e1306c", title: "E-Tario en live", subtitle: "2025",
+            content: () => <InstagramCard shortcode="DN-wEyjjGH6" />,
           },
         ];
         return (
