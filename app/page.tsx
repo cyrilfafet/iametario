@@ -215,7 +215,7 @@ export default function Artist() {
           "url(/Golden%20Sunset%20Boardwalk%20Seascape.png)",
         ].join(", "),
         backgroundSize: "100% 100%, 100% 100%, 100% 100%, cover, cover",
-        backgroundPosition: "0 0, 0 0, 0 0, center top, center top",
+        backgroundPosition: "0 0, 0 0, 0 0, center bottom, center bottom",
         backgroundRepeat: "no-repeat",
         backgroundColor: "#F5EFE4",
       }}>
