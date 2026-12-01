@@ -97,11 +97,7 @@ export default function Artist() {
   const { t, lang, setLang } = useTranslation();
   const [menuOpen, setMenuOpen] = useState(false);
   const [tlIndex, setTlIndex] = useState(0);
-  const [tlShown, setTlShown] = useState(8);
-  const [tlPhase, setTlPhase] = useState<"idle"|"exit"|"enter">("idle");
-  const tlDir = useRef(1);
-  const tlTouchX = useRef(0);
-  const tlPickerRef = useRef<HTMLDivElement>(null);
+  const [tlHover, setTlHover] = useState<number | null>(null);
   const [mediaIndex, setMediaIndex] = useState(0);
   const [vw, setVw] = useState(375);
   const touchStartX = useRef(0);
@@ -118,19 +114,7 @@ export default function Artist() {
   const [bookingLoading, setBookingLoading] = useState(false);
   const [bookingSubmitted, setBookingSubmitted] = useState(false);
 
-  useEffect(() => {
-    const el = tlPickerRef.current;
-    if (!el) return;
-    const onWheel = (e: WheelEvent) => {
-      e.preventDefault();
-      if (tlDir.current === 0) return;
-      tlDir.current = 0;
-      setTlIndex(i => Math.min(Math.max(0, i + (e.deltaY > 0 ? 1 : -1)), 4));
-      setTimeout(() => { tlDir.current = 1; }, 320);
-    };
-    el.addEventListener("wheel", onWheel, { passive: false });
-    return () => el.removeEventListener("wheel", onWheel);
-  }, []);
+
 
   const handleBooking = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -144,26 +128,6 @@ export default function Artist() {
     setBookingLoading(false);
   };
 
-  const TL_MILESTONES: Record<number, string> = {
-    2018: "3 victoires consécutives",
-    2023: "70k plays · International",
-    2025: "Ibiza",
-    2026: "En cours",
-  };
-
-  const goTimeline = (dir: number) => {
-    if (tlPhase !== "idle") return;
-    const next = tlIndex + dir;
-    if (next < 0 || next >= t.timeline.length) return;
-    tlDir.current = dir > 0 ? 1 : -1;
-    setTlIndex(next);
-    setTlPhase("exit");
-    setTimeout(() => {
-      setTlShown(next);
-      setTlPhase("enter");
-      requestAnimationFrame(() => requestAnimationFrame(() => setTlPhase("idle")));
-    }, 210);
-  };
 
   const LangToggle = () => (
     <div className="flex items-center gap-2">
@@ -318,130 +282,97 @@ export default function Artist() {
           <span dangerouslySetInnerHTML={{__html: t.bio.p3}} />
         </p>
 
-        {/* Timeline — picker scroll */}
+        {/* Timeline — horizontal hover */}
         {(() => {
-          // Centre = item expanded (period + title + content), sides = compact single line
-          const SIDE_H = 44;
-          const CENTER_H = 180;
-          const TOTAL_H = SIDE_H + CENTER_H + SIDE_H;
-          const MAX_IDX = t.timeline.length - 1;
-          const step = (dir: number) => {
-            setTlIndex(i => Math.min(Math.max(0, i + dir), MAX_IDX));
-          };
-
           type TLItem = { period: string; title: string; description: string; bullets: string[] };
           const items = t.timeline as TLItem[];
-
-          const thumbPct = MAX_IDX > 0 ? (tlIndex / MAX_IDX) * 100 : 0;
+          const activeIdx = tlHover !== null ? tlHover : tlIndex;
+          const active = items[activeIdx];
 
           return (
-            <div style={{ width: "100%", maxWidth: 896, margin: "56px auto 0", background: "#DDD0BE", borderRadius: 16, padding: "28px 0" }}>
-              <h2 style={{ fontSize: 22, fontWeight: 700, color: "#1A1410", textAlign: "center", marginBottom: 6, letterSpacing: ".04em" }}>{t.timeline_title}</h2>
-              <p style={{ fontSize: 11, textAlign: "center", marginBottom: 20, color: "#9A8E7E", letterSpacing: ".1em" }}>↑ ↓ défiler</p>
+            <div style={{ width: "100%", maxWidth: 896, margin: "56px auto 0", padding: "0 0 8px" }}>
+              <h2 style={{ fontSize: 22, fontWeight: 700, color: "#1A1410", textAlign: "center", marginBottom: 48, letterSpacing: ".04em" }}>{t.timeline_title}</h2>
 
-              <div style={{ position: "relative", display: "flex", alignItems: "stretch" }}>
-                {/* Barre de défilement décorative */}
-                <div style={{
-                  position: "absolute", right: 20, top: 16, bottom: 16,
-                  width: 2, borderRadius: 2, background: "#C8BAA4", zIndex: 10,
-                }}>
-                  <div style={{
-                    position: "absolute", left: 0, right: 0,
-                    height: "28%",
-                    top: `${thumbPct * 0.72}%`,
-                    background: "#B8936A", borderRadius: 2,
-                    transition: "top 0.28s cubic-bezier(.4,0,.2,1)",
-                  }} />
+              {/* Rail + dots */}
+              <div style={{ position: "relative", padding: "0 8px" }}>
+                {/* Horizontal line */}
+                <div style={{ position: "absolute", left: 8, right: 8, top: 7, height: 1, background: "#C8BAA4" }} />
+
+                <div style={{ display: "flex", justifyContent: "space-between", position: "relative" }}>
+                  {items.map((item, i) => {
+                    const isActive = i === activeIdx;
+                    return (
+                      <div
+                        key={item.period}
+                        style={{ display: "flex", flexDirection: "column", alignItems: "center", cursor: "pointer", gap: 10, userSelect: "none" }}
+                        onMouseEnter={() => setTlHover(i)}
+                        onMouseLeave={() => setTlHover(null)}
+                        onClick={() => setTlIndex(i)}
+                      >
+                        {/* Dot */}
+                        <div style={{
+                          width: isActive ? 15 : 10,
+                          height: isActive ? 15 : 10,
+                          borderRadius: "50%",
+                          background: isActive ? "#B8936A" : "#C8BAA4",
+                          boxShadow: isActive ? "0 0 0 4px rgba(184,147,106,0.18)" : "none",
+                          transition: "all 0.18s ease",
+                          marginTop: isActive ? -2 : 0,
+                          flexShrink: 0,
+                        }} />
+                        {/* Period label */}
+                        <span style={{
+                          fontSize: 10,
+                          fontWeight: isActive ? 700 : 500,
+                          letterSpacing: ".08em",
+                          color: isActive ? "#B8936A" : "#9A8E7E",
+                          transition: "color 0.18s ease",
+                          whiteSpace: "nowrap",
+                        }}>{item.period}</span>
+                      </div>
+                    );
+                  })}
                 </div>
-
-              <div
-                ref={tlPickerRef}
-                style={{ position: "relative", height: TOTAL_H, overflow: "hidden", cursor: "ns-resize", flex: 1 }}
-              >
-                {/* masques haut/bas */}
-                <div style={{ position: "absolute", inset: 0, zIndex: 3, pointerEvents: "none",
-                  background: `linear-gradient(to bottom, #DDD0BE 0%, transparent ${SIDE_H}px, transparent ${SIDE_H + CENTER_H}px, #DDD0BE 100%)` }} />
-
-                {/* lignes encadrant le centre */}
-                <div style={{ position: "absolute", left: 32, right: 32, top: SIDE_H, height: 1, background: "#C8BAA4", zIndex: 1 }} />
-                <div style={{ position: "absolute", left: 32, right: 32, top: SIDE_H + CENTER_H, height: 1, background: "#C8BAA4", zIndex: 1 }} />
-
-                {items.map((item, i) => {
-                  const dist = i - tlIndex;
-                  if (Math.abs(dist) > 1.5) return null;
-                  const isCenter = dist === 0;
-                  const offsetY = dist === 0 ? SIDE_H
-                               : dist === -1 ? 0
-                               : SIDE_H + CENTER_H;
-
-                  return (
-                    <div
-                      key={item.period}
-                      onClick={() => !isCenter && step(dist)}
-                      style={{
-                        position: "absolute", left: 0, right: 0,
-                        top: offsetY,
-                        height: isCenter ? CENTER_H : SIDE_H,
-                        opacity: isCenter ? 1 : 0.4,
-                        filter: isCenter ? "none" : "blur(1px)",
-                        transition: "all 0.3s cubic-bezier(.4,0,.2,1)",
-                        cursor: isCenter ? "default" : "pointer",
-                        display: "flex",
-                        alignItems: isCenter ? "flex-start" : "center",
-                        gap: 14,
-                        padding: isCenter ? "18px 32px" : "0 32px",
-                        zIndex: isCenter ? 2 : 1,
-                      }}
-                    >
-                      {isCenter ? (
-                        /* Item centré : hiérarchie complète */
-                        <div key={tlIndex} style={{ width: "100%", animation: "tlFadeIn .25s ease" }}>
-                          <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 10 }}>
-                            <span style={{ fontSize: 11, fontWeight: 700, letterSpacing: ".1em", color: "#B8936A", whiteSpace: "nowrap" }}>
-                              {item.period}
-                            </span>
-                            <div style={{ width: 4, height: 4, borderRadius: "50%", background: "#B8936A", flexShrink: 0 }} />
-                            <span style={{ fontSize: 16, fontWeight: 700, color: "#1A1410" }}>{item.title}</span>
-                          </div>
-                          {item.description ? (
-                            <p style={{ fontSize: 13, color: "#4A3A2A", lineHeight: 1.7, margin: 0 }}>{item.description}</p>
-                          ) : (
-                            <ul style={{ margin: 0, padding: 0, listStyle: "none", display: "flex", flexDirection: "column", gap: 7 }}>
-                              {item.bullets.map((b, j) => {
-                                const [label, ...rest] = b.split(" : ");
-                                const hasLabel = rest.length > 0;
-                                return (
-                                  <li key={j} style={{ display: "flex", gap: 8, alignItems: "flex-start" }}>
-                                    <span style={{ color: "#B8936A", flexShrink: 0, marginTop: 3, fontSize: 8 }}>◆</span>
-                                    <span style={{ fontSize: 13, color: "#4A3A2A", lineHeight: 1.65 }}>
-                                      {hasLabel ? <><strong style={{ color: "#1A1410" }}>{label}</strong>{" : "}{rest.join(" : ")}</> : b}
-                                    </span>
-                                  </li>
-                                );
-                              })}
-                            </ul>
-                          )}
-                        </div>
-                      ) : (
-                        /* Item voisin : période + titre sur une ligne */
-                        <>
-                          <span style={{ fontSize: 11, fontWeight: 600, color: "#7A6E5F", letterSpacing: ".06em", whiteSpace: "nowrap" }}>
-                            {item.period}
-                          </span>
-                          <div style={{ width: 3, height: 3, borderRadius: "50%", background: "#C8BAA4", flexShrink: 0 }} />
-                          <span style={{ fontSize: 13, color: "#7A6E5F", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
-                            {item.title}
-                          </span>
-                        </>
-                      )}
-                    </div>
-                  );
-                })}
               </div>
-              </div>{/* end flex wrapper */}
+
+              {/* Content panel */}
+              <div style={{
+                marginTop: 28,
+                background: "#DDD0BE",
+                borderRadius: 16,
+                padding: "24px 28px",
+                minHeight: 110,
+              }}>
+                <div key={activeIdx} style={{ animation: "tlFadeIn .2s ease" }}>
+                  <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 12 }}>
+                    <span style={{ fontSize: 11, fontWeight: 700, letterSpacing: ".1em", color: "#B8936A" }}>{active.period}</span>
+                    <div style={{ width: 4, height: 4, borderRadius: "50%", background: "#B8936A", flexShrink: 0 }} />
+                    <span style={{ fontSize: 16, fontWeight: 700, color: "#1A1410" }}>{active.title}</span>
+                  </div>
+                  {active.description ? (
+                    <p style={{ fontSize: 13, color: "#4A3A2A", lineHeight: 1.7, margin: 0 }}>{active.description}</p>
+                  ) : (
+                    <ul style={{ margin: 0, padding: 0, listStyle: "none", display: "flex", flexDirection: "column", gap: 7 }}>
+                      {active.bullets.map((b, j) => {
+                        const [label, ...rest] = b.split(" : ");
+                        const hasLabel = rest.length > 0;
+                        return (
+                          <li key={j} style={{ display: "flex", gap: 8, alignItems: "flex-start" }}>
+                            <span style={{ color: "#B8936A", flexShrink: 0, marginTop: 3, fontSize: 8 }}>◆</span>
+                            <span style={{ fontSize: 13, color: "#4A3A2A", lineHeight: 1.65 }}>
+                              {hasLabel ? <><strong style={{ color: "#1A1410" }}>{label}</strong>{" : "}{rest.join(" : ")}</> : b}
+                            </span>
+                          </li>
+                        );
+                      })}
+                    </ul>
+                  )}
+                </div>
+              </div>
             </div>
           );
         })()}
+
 
       </section>
 
