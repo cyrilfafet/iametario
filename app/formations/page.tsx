@@ -47,7 +47,7 @@ export default function Formations() {
         {/* Bloc 1 — Sessions collectives */}
         <div className="border border-zinc-200 rounded-2xl overflow-hidden mb-6">
           <div className="px-6 pt-6 pb-5 border-b border-zinc-100">
-            <p className="text-xs font-semibold tracking-widest uppercase mb-2" style={{ color: "var(--color-blue-500)" }}>Sessions collectives</p>
+            <p className="text-xs font-semibold tracking-widest uppercase mb-2" style={{ color: "#B8936A" }}>Sessions collectives</p>
             <h2 className="text-xl font-bold text-zinc-900 mb-3">Sessions gratuites</h2>
             <p className="text-zinc-500 text-sm leading-relaxed">
               Des sessions ouvertes aux débutants et intermédiaires, à partir de 14 ans, organisées dans des
@@ -71,7 +71,7 @@ export default function Formations() {
         {/* Bloc 2 — Cours particuliers */}
         <div className="border border-zinc-200 rounded-2xl overflow-hidden mb-14">
           <div className="px-6 pt-6 pb-5 border-b border-zinc-100">
-            <p className="text-xs font-semibold tracking-widest uppercase mb-2" style={{ color: "var(--color-blue-500)" }}>Cours particuliers</p>
+            <p className="text-xs font-semibold tracking-widest uppercase mb-2" style={{ color: "#B8936A" }}>Cours particuliers</p>
             <h2 className="text-xl font-bold text-zinc-900 mb-3">Suivi personnalisé</h2>
             <p className="text-zinc-500 text-sm leading-relaxed">
               Un accompagnement chez toi, à ton rythme. Technique, construction de set, sélection musicale —
