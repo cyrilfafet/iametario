@@ -214,7 +214,7 @@ export default function Artist() {
           "linear-gradient(to bottom, rgba(245,239,228,0) 0%, rgba(245,239,228,0) 65%, rgba(245,239,228,1) 100%)",
           "url(/Golden%20Sunset%20Boardwalk%20Seascape.png)",
         ].join(", "),
-        backgroundSize: "100% 100%, 100% 100%, 100% 100%, 100% 50vh, 100% 50vh",
+        backgroundSize: "100% 100%, 100% 100%, 100% 100%, cover, cover",
         backgroundPosition: "0 0, 0 0, 0 0, center top, center top",
         backgroundRepeat: "no-repeat",
         backgroundColor: "#F5EFE4",
