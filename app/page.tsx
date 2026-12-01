@@ -290,59 +290,59 @@ export default function Artist() {
           const active = items[activeIdx];
 
           return (
-            <div style={{ width: "100%", maxWidth: 896, margin: "56px auto 0", padding: "0 0 8px" }}>
-              <h2 style={{ fontSize: 22, fontWeight: 700, color: "#1A1410", textAlign: "center", marginBottom: 48, letterSpacing: ".04em" }}>{t.timeline_title}</h2>
+            <div style={{ width: "100%", maxWidth: 896, margin: "56px auto 0" }}>
+              <h2 style={{ fontSize: 22, fontWeight: 700, color: "#1A1410", textAlign: "center", marginBottom: 36, letterSpacing: ".04em" }}>{t.timeline_title}</h2>
 
-              {/* Rail + dots */}
-              <div style={{ position: "relative", padding: "0 8px" }}>
-                {/* Horizontal line */}
-                <div style={{ position: "absolute", left: 8, right: 8, top: 7, height: 1, background: "#C8BAA4" }} />
+              {/* Single card: rail + content */}
+              <div style={{ background: "#DDD0BE", borderRadius: 16, padding: "28px 28px 24px" }}>
 
-                <div style={{ display: "flex", justifyContent: "space-between", position: "relative" }}>
-                  {items.map((item, i) => {
-                    const isActive = i === activeIdx;
-                    return (
-                      <div
-                        key={item.period}
-                        style={{ display: "flex", flexDirection: "column", alignItems: "center", cursor: "pointer", gap: 10, userSelect: "none" }}
-                        onMouseEnter={() => setTlHover(i)}
-                        onMouseLeave={() => setTlHover(null)}
-                        onClick={() => setTlIndex(i)}
-                      >
-                        {/* Dot */}
-                        <div style={{
-                          width: isActive ? 15 : 10,
-                          height: isActive ? 15 : 10,
-                          borderRadius: "50%",
-                          background: isActive ? "#B8936A" : "#C8BAA4",
-                          boxShadow: isActive ? "0 0 0 4px rgba(184,147,106,0.18)" : "none",
-                          transition: "all 0.18s ease",
-                          marginTop: isActive ? -2 : 0,
-                          flexShrink: 0,
-                        }} />
-                        {/* Period label */}
-                        <span style={{
-                          fontSize: 10,
-                          fontWeight: isActive ? 700 : 500,
-                          letterSpacing: ".08em",
-                          color: isActive ? "#B8936A" : "#9A8E7E",
-                          transition: "color 0.18s ease",
-                          whiteSpace: "nowrap",
-                        }}>{item.period}</span>
-                      </div>
-                    );
-                  })}
+                {/* Rail + dots */}
+                <div style={{ position: "relative", marginBottom: 28 }}>
+                  {/* Horizontal line — from first dot centre to last dot centre */}
+                  <div style={{ position: "absolute", left: "calc(5%)", right: "calc(5%)", top: 7, height: 1, background: "#C8BAA4" }} />
+
+                  <div style={{ display: "flex", justifyContent: "space-between", position: "relative" }}>
+                    {items.map((item, i) => {
+                      const isActive = i === activeIdx;
+                      return (
+                        <div
+                          key={item.period}
+                          style={{ display: "flex", flexDirection: "column", alignItems: "center", cursor: "pointer", gap: 10, userSelect: "none" }}
+                          onMouseEnter={() => setTlHover(i)}
+                          onMouseLeave={() => setTlHover(null)}
+                          onClick={() => setTlIndex(i)}
+                        >
+                          {/* Dot */}
+                          <div style={{
+                            width: isActive ? 15 : 10,
+                            height: isActive ? 15 : 10,
+                            borderRadius: "50%",
+                            background: isActive ? "#B8936A" : "#C8BAA4",
+                            boxShadow: isActive ? "0 0 0 4px rgba(184,147,106,0.18)" : "none",
+                            transition: "all 0.18s ease",
+                            marginTop: isActive ? -2 : 0,
+                            flexShrink: 0,
+                          }} />
+                          {/* Period label */}
+                          <span style={{
+                            fontSize: 10,
+                            fontWeight: isActive ? 700 : 500,
+                            letterSpacing: ".08em",
+                            color: isActive ? "#B8936A" : "#9A8E7E",
+                            transition: "color 0.18s ease",
+                            whiteSpace: "nowrap",
+                          }}>{item.period}</span>
+                        </div>
+                      );
+                    })}
+                  </div>
                 </div>
-              </div>
 
-              {/* Content panel */}
-              <div style={{
-                marginTop: 28,
-                background: "#DDD0BE",
-                borderRadius: 16,
-                padding: "24px 28px",
-                minHeight: 110,
-              }}>
+                {/* Separator */}
+                <div style={{ height: 1, background: "#C8BAA4", marginBottom: 24 }} />
+
+                {/* Content */}
+                <div>
                 <div key={activeIdx} style={{ animation: "tlFadeIn .2s ease" }}>
                   <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 12 }}>
                     <span style={{ fontSize: 11, fontWeight: 700, letterSpacing: ".1em", color: "#B8936A" }}>{active.period}</span>
@@ -368,6 +368,7 @@ export default function Artist() {
                     </ul>
                   )}
                 </div>
+              </div>
               </div>
             </div>
           );
