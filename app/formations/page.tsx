@@ -72,9 +72,9 @@ export default function Formations() {
                   <span key={ville} className="text-xs font-medium text-zinc-600 border border-zinc-200 rounded-full px-3 py-1">{ville}</span>
                 ))}
               </div>
-              <p className="text-xs text-zinc-400 mt-2">Dates annoncées sur Instagram</p>
+              <p className="text-xs text-zinc-400 mt-2">Dates annoncées sur <a href="https://instagram.com/iametario" target="_blank" rel="noopener noreferrer" className="text-zinc-500 hover:text-zinc-700 transition-colors">Instagram</a></p>
             </div>
-            <span className="text-2xl font-bold text-zinc-200 self-start sm:self-center">Gratuit</span>
+            <span className="text-2xl font-bold self-start sm:self-center" style={{ color: "#B8936A" }}>Gratuit</span>
           </div>
         </div>
 
@@ -106,7 +106,7 @@ export default function Formations() {
               href="/contact"
               className="flex-shrink-0 text-center bg-zinc-900 text-white px-5 py-3 rounded-xl text-xs font-semibold tracking-widest uppercase hover:bg-zinc-700 transition-colors"
             >
-              Me contacter
+              Proposer mon établissement
             </a>
           </div>
           <div className="border border-zinc-100 rounded-2xl px-6 py-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
@@ -117,7 +117,7 @@ export default function Formations() {
               href="/contact"
               className="flex-shrink-0 text-center bg-zinc-900 text-white px-5 py-3 rounded-xl text-xs font-semibold tracking-widest uppercase hover:bg-zinc-700 transition-colors"
             >
-              Me contacter
+              Réserver un cours
             </a>
           </div>
         </div>
