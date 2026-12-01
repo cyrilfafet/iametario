@@ -67,12 +67,8 @@ export default function Formations() {
           </div>
           <div className="px-6 py-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex flex-col gap-1">
-              <div className="flex flex-wrap gap-2">
-                {["Besançon", "Dole", "Dijon"].map(ville => (
-                  <span key={ville} className="text-xs font-medium text-zinc-600 border border-zinc-200 rounded-full px-3 py-1">{ville}</span>
-                ))}
-              </div>
-              <p className="text-xs text-zinc-400 mt-2">Dates annoncées sur <a href="https://instagram.com/iametario" target="_blank" rel="noopener noreferrer" className="text-zinc-500 hover:text-zinc-700 transition-colors">Instagram</a></p>
+              <p className="text-xs text-zinc-500">Région Bourgogne-Franche-Comté</p>
+              <p className="text-xs text-zinc-400 mt-1">Dates annoncées sur <a href="https://instagram.com/iametario" target="_blank" rel="noopener noreferrer" className="text-zinc-500 hover:text-zinc-700 transition-colors">Instagram</a></p>
             </div>
             <span className="text-2xl font-bold self-start sm:self-center" style={{ color: "#B8936A" }}>Gratuit</span>
           </div>
