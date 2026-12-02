@@ -60,7 +60,7 @@ export default function Formations() {
             <p className="text-xs font-semibold tracking-widest uppercase mb-2" style={{ color: "#B8936A" }}>Sessions collectives</p>
             <h2 className="text-xl font-bold text-zinc-900 mb-3">Sessions gratuites</h2>
             <p className="text-zinc-500 text-sm leading-relaxed">
-              Des sessions ouvertes aux débutants et intermédiaires, à partir de 14 ans, organisées dans des
+              Des sessions ouvertes aux débutants et intermédiaires sur le domaine technique, à partir de 14 ans, organisées dans des
               établissements de la région. Le but : toucher des platines, poser des questions, échanger avec
               d'autres passionnés.
             </p>
