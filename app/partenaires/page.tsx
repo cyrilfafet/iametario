@@ -9,11 +9,11 @@ const sections = [
   },
   {
     label: "Ce que ça vous apporte",
-    body: "Du trafic en dehors de vos heures habituelles. Une clientèle nouvelle — passionnés de musique, à partir de 14 ans — qui viennent pour apprendre et restent souvent consommer. Une association à un projet culturel local, sans aucun investissement de votre part. Pas de bruit excessif : c'est du mix au casque avec un monitoring discret, pas une soirée.",
+    body: "Du trafic en dehors de vos heures habituelles. Une clientèle nouvelle — passionnés de musique, à partir de 14 ans — qui viennent pour apprendre et peuvent consommer pendant et ensuite. Une association à un projet culturel local, sans aucun investissement de votre part. Pas de bruit excessif : mini enceintes de studio avec un son faible permettant largement de discuter.",
   },
   {
     label: "Ce que je vous demande",
-    body: "Un espace capable d'accueillir une dizaine de personnes. Une table stable pour poser le matériel. Une prise de courant. Je fournis les flyers et le contenu visuel à l'avance — je vous demande de les relayer via vos propres réseaux et affichages. La communication est partagée : vous touchez votre clientèle existante, je touche la mienne. Je me charge du matériel, de l'animation, et de la production des visuels. Vous n'avez rien à préparer ni à gérer le jour J.",
+    body: "Un espace capable d'accueillir une dizaine de personnes, une table stable pour poser le matériel, une prise de courant. Je fournis les flyers et le contenu visuel à l'avance et vous demande de les relayer via vos propres réseaux et affichages. La communication est partagée : vous touchez votre clientèle existante, je touche la mienne. Je me charge du matériel, de l'animation et de la production des visuels. Vous n'avez rien à préparer ni à gérer le jour J.",
   },
   {
     label: "Le déroulement",
