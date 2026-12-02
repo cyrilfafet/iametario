@@ -12,7 +12,7 @@ export default function Formations() {
         <div className="hidden md:flex gap-8 text-sm text-zinc-500">
           <a href="/" className="hover:text-blue-500 transition-colors">ACCUEIL</a>
           <a href="/services" className="hover:text-indigo-400 transition-colors">SERVICES</a>
-          <a href="/formations" className="font-medium" style={{ color: "#a78bfa" }}>FORMATIONS</a>
+          <a href="/formations" className="font-medium" style={{ color: "#B8936A" }}>FORMATIONS</a>
           <a href="/shop" className="hover:text-zinc-900 transition-colors">SHOP</a>
           <a href="/contact" className="hover:text-zinc-600 transition-colors">CONTACT</a>
         </div>
@@ -26,7 +26,7 @@ export default function Formations() {
         <div className="md:hidden flex flex-col items-center gap-6 py-8 border-b border-zinc-100 text-sm text-zinc-500">
           <a href="/" onClick={() => setMenuOpen(false)} className="hover:text-blue-500 transition-colors">ACCUEIL</a>
           <a href="/services" onClick={() => setMenuOpen(false)} className="hover:text-indigo-400 transition-colors">SERVICES</a>
-          <a href="/formations" onClick={() => setMenuOpen(false)} className="font-medium" style={{ color: "#a78bfa" }}>FORMATIONS</a>
+          <a href="/formations" onClick={() => setMenuOpen(false)} className="font-medium" style={{ color: "#B8936A" }}>FORMATIONS</a>
           <a href="/shop" onClick={() => setMenuOpen(false)} className="hover:text-zinc-900 transition-colors">SHOP</a>
           <a href="/contact" onClick={() => setMenuOpen(false)} className="hover:text-zinc-600 transition-colors">CONTACT</a>
         </div>
