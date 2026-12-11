@@ -31,7 +31,7 @@ export default function Partenaires() {
         <div className="hidden md:flex gap-8 text-sm text-zinc-500">
           <a href="/" className="hover:text-zinc-900 transition-colors">ACCUEIL</a>
           <a href="/services" className="hover:text-zinc-900 transition-colors">SERVICES</a>
-          <a href="/formations" className="hover:text-zinc-900 transition-colors">FORMATIONS</a>
+          <a href="/formations" className="hover:text-zinc-900 transition-colors">PASS IT ON</a>
           <a href="/shop" className="hover:text-zinc-900 transition-colors">SHOP</a>
           <a href="/contact" className="hover:text-zinc-900 transition-colors">CONTACT</a>
         </div>
@@ -45,7 +45,7 @@ export default function Partenaires() {
         <div className="md:hidden flex flex-col items-center gap-6 py-8 border-b border-zinc-100 text-sm text-zinc-500">
           <a href="/" onClick={() => setMenuOpen(false)} className="hover:text-zinc-900 transition-colors">ACCUEIL</a>
           <a href="/services" onClick={() => setMenuOpen(false)} className="hover:text-zinc-900 transition-colors">SERVICES</a>
-          <a href="/formations" onClick={() => setMenuOpen(false)} className="hover:text-zinc-900 transition-colors">FORMATIONS</a>
+          <a href="/formations" onClick={() => setMenuOpen(false)} className="hover:text-zinc-900 transition-colors">PASS IT ON</a>
           <a href="/shop" onClick={() => setMenuOpen(false)} className="hover:text-zinc-900 transition-colors">SHOP</a>
           <a href="/contact" onClick={() => setMenuOpen(false)} className="hover:text-zinc-900 transition-colors">CONTACT</a>
         </div>

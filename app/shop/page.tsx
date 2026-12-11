@@ -229,7 +229,7 @@ export default function ShopPage() {
         <div className="hidden md:flex gap-8 text-xs tracking-widest" style={{ fontFamily: "var(--font-syne)" }}>
           <a href="/" className="transition-colors" style={{ color: "rgba(245,239,228,0.5)" }} onMouseEnter={e => { (e.currentTarget as HTMLAnchorElement).style.color = "#F5EFE4"; }} onMouseLeave={e => { (e.currentTarget as HTMLAnchorElement).style.color = "rgba(245,239,228,0.5)"; }}>ACCUEIL</a>
           <a href="/services" className="transition-colors" style={{ color: "rgba(245,239,228,0.5)" }} onMouseEnter={e => { (e.currentTarget as HTMLAnchorElement).style.color = "#F5EFE4"; }} onMouseLeave={e => { (e.currentTarget as HTMLAnchorElement).style.color = "rgba(245,239,228,0.5)"; }}>SERVICES</a>
-          <a href="/formations" className="transition-colors" style={{ color: "rgba(245,239,228,0.5)" }} onMouseEnter={e => { (e.currentTarget as HTMLAnchorElement).style.color = "#F5EFE4"; }} onMouseLeave={e => { (e.currentTarget as HTMLAnchorElement).style.color = "rgba(245,239,228,0.5)"; }}>FORMATIONS</a>
+          <a href="/formations" className="transition-colors" style={{ color: "rgba(245,239,228,0.5)" }} onMouseEnter={e => { (e.currentTarget as HTMLAnchorElement).style.color = "#F5EFE4"; }} onMouseLeave={e => { (e.currentTarget as HTMLAnchorElement).style.color = "rgba(245,239,228,0.5)"; }}>PASS IT ON</a>
           <a href="/shop" className="font-semibold" style={{ color: "#B8936A" }}>SHOP</a>
           <a href="/contact" className="transition-colors" style={{ color: "rgba(245,239,228,0.5)" }} onMouseEnter={e => { (e.currentTarget as HTMLAnchorElement).style.color = "#F5EFE4"; }} onMouseLeave={e => { (e.currentTarget as HTMLAnchorElement).style.color = "rgba(245,239,228,0.5)"; }}>CONTACT</a>
         </div>
@@ -243,7 +243,7 @@ export default function ShopPage() {
         <div className="md:hidden flex flex-col items-center gap-6 py-8 text-xs tracking-widest" style={{ borderBottom: "1px solid rgba(184,147,106,0.1)", fontFamily: "var(--font-syne)" }}>
           <a href="/" onClick={() => setMenuOpen(false)} style={{ color: "rgba(245,239,228,0.5)" }}>ACCUEIL</a>
           <a href="/services" onClick={() => setMenuOpen(false)} style={{ color: "rgba(245,239,228,0.5)" }}>SERVICES</a>
-          <a href="/formations" onClick={() => setMenuOpen(false)} style={{ color: "rgba(245,239,228,0.5)" }}>FORMATIONS</a>
+          <a href="/formations" onClick={() => setMenuOpen(false)} style={{ color: "rgba(245,239,228,0.5)" }}>PASS IT ON</a>
           <a href="/shop" onClick={() => setMenuOpen(false)} className="font-semibold" style={{ color: "#B8936A" }}>SHOP</a>
           <a href="/contact" onClick={() => setMenuOpen(false)} style={{ color: "rgba(245,239,228,0.5)" }}>CONTACT</a>
         </div>

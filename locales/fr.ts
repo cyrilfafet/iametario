@@ -1,7 +1,7 @@
 export const fr = {
   nav: {
     perform: "ACCUEIL",
-    teach: "FORMATIONS",
+    teach: "PASS IT ON",
     create: "SERVICES",
     shop: "SHOP",
     contact: "CONTACT",

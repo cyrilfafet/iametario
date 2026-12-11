@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Cours de mix · E-Tario",
+  title: "Pass it on · E-Tario",
   description: "Sessions gratuites en Bourgogne-Franche-Comté et cours particuliers à domicile. Apprenez le mix avec E-Tario, DJ avec plus de 1500 performances.",
   openGraph: {
-    title: "Cours de mix · E-Tario",
+    title: "Pass it on · E-Tario",
     description: "Sessions gratuites en Bourgogne-Franche-Comté et cours particuliers à domicile. Apprenez le mix avec E-Tario, DJ avec plus de 1500 performances.",
     url: "https://www.iametario.com/formations",
     type: "website",

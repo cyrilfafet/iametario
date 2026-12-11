@@ -142,7 +142,7 @@ function ServicesInner() {
         <div className="hidden md:flex gap-8 text-sm" style={{ color: "rgba(245,239,228,0.5)" }}>
           <a href="/" className="hover:text-white transition-colors" style={{ fontFamily: "var(--font-syne)" }}>ACCUEIL</a>
           <a href="/services" className="font-semibold" style={{ color: "#B8936A", fontFamily: "var(--font-syne)" }}>SERVICES</a>
-          <a href="/formations" className="hover:text-white transition-colors" style={{ fontFamily: "var(--font-syne)" }}>FORMATIONS</a>
+          <a href="/formations" className="hover:text-white transition-colors" style={{ fontFamily: "var(--font-syne)" }}>PASS IT ON</a>
           <a href="/shop" className="hover:text-white transition-colors" style={{ fontFamily: "var(--font-syne)" }}>SHOP</a>
           <a href="/contact" className="hover:text-white transition-colors" style={{ fontFamily: "var(--font-syne)" }}>CONTACT</a>
         </div>
@@ -157,7 +157,7 @@ function ServicesInner() {
         <div className="md:hidden flex flex-col items-center gap-6 py-8 border-b text-sm" style={{ borderColor: "rgba(184,147,106,0.15)", color: "rgba(245,239,228,0.6)", backgroundColor: "#0D0B08" }}>
           <a href="/" onClick={() => setMenuOpen(false)} className="hover:text-white transition-colors">ACCUEIL</a>
           <a href="/services" onClick={() => setMenuOpen(false)} style={{ color: "#B8936A" }}>SERVICES</a>
-          <a href="/formations" onClick={() => setMenuOpen(false)} className="hover:text-white transition-colors">FORMATIONS</a>
+          <a href="/formations" onClick={() => setMenuOpen(false)} className="hover:text-white transition-colors">PASS IT ON</a>
           <a href="/shop" onClick={() => setMenuOpen(false)} className="hover:text-white transition-colors">SHOP</a>
           <a href="/contact" onClick={() => setMenuOpen(false)} className="hover:text-white transition-colors">CONTACT</a>
         </div>
