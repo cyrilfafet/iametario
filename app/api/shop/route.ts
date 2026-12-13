@@ -21,12 +21,10 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: "Non autorisé" }, { status: 401 });
   }
 
-  const { data, error } = await supabaseAdmin
+  const { error } = await supabaseAdmin
     .from("shop_tracks")
-    .insert({ titre, genre, fichier_preview_url, fichier_wav_url, cover_url: cover_url || null, prix, published: false })
-    .select()
-    .single();
+    .insert({ titre, genre, fichier_preview_url, fichier_wav_url, cover_url: cover_url || null, prix, published: false });
 
   if (error) return NextResponse.json({ error: error.message }, { status: 500 });
-  return NextResponse.json(data);
+  return NextResponse.json({ ok: true });
 }
