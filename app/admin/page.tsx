@@ -144,15 +144,15 @@ export default function Admin() {
   };
 
   const createShopTrack = async () => {
-    if (!shopTitre || !shopGenre || !shopPrix || !shopPreviewFile || !shopWavFile) return;
+    if (!shopTitre || !shopGenre || !shopPrix || !shopPreviewFile) return;
     setShopLoading(true);
     const id = crypto.randomUUID();
     try {
       await uploadShopFile(shopPreviewFile, id, "preview");
-      await uploadShopFile(shopWavFile, id, "wav");
+      if (shopWavFile) await uploadShopFile(shopWavFile, id, "wav");
       const base = process.env.NEXT_PUBLIC_R2_PUBLIC_URL;
       const fichier_preview_url = `${base}/shop/${id}/preview.mp3`;
-      const fichier_wav_url = `${base}/shop/${id}/final.wav`;
+      const fichier_wav_url = shopWavFile ? `${base}/shop/${id}/final.wav` : "";
       let cover_url: string | null = null;
       if (shopCoverFile) {
         setShopProgressLabel("Upload image…");
@@ -489,7 +489,7 @@ export default function Admin() {
                     </div>
                     <button
                       onClick={createShopTrack}
-                      disabled={shopLoading || !shopTitre || !shopGenre || !shopPrix || !shopPreviewFile || !shopWavFile}
+                      disabled={shopLoading || !shopTitre || !shopGenre || !shopPrix || !shopPreviewFile}
                       className="bg-blue-500 text-white px-6 py-4 rounded-xl text-xs font-semibold tracking-widest uppercase hover:bg-blue-400 transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
                     >
                       {shopLoading ? shopProgressLabel || "Chargement…" : "Ajouter la track"}
