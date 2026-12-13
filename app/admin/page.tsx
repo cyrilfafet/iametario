@@ -152,7 +152,7 @@ export default function Admin() {
       if (shopWavFile) await uploadShopFile(shopWavFile, id, "wav");
       const base = process.env.NEXT_PUBLIC_R2_PUBLIC_URL;
       const fichier_preview_url = `${base}/shop/${id}/preview.mp3`;
-      const fichier_wav_url = shopWavFile ? `${base}/shop/${id}/final.wav` : "";
+      const fichier_wav_url = shopWavFile ? `${base}/shop/${id}/final.wav` : `${base}/shop/${id}/preview.mp3`;
       let cover_url: string | null = null;
       if (shopCoverFile) {
         setShopProgressLabel("Upload image…");
