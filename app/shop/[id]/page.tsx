@@ -1,4 +1,5 @@
 "use client";
+import SiteHeader from "@/components/site/SiteHeader";
 import { useEffect, useState } from "react";
 import { useParams, useSearchParams } from "next/navigation";
 import { Suspense } from "react";
@@ -53,9 +54,7 @@ function ShopDownloadInner() {
 
   return (
     <main className="min-h-screen text-zinc-900 flex flex-col">
-      <nav className="flex items-center justify-between px-8 py-6 sticky top-0 z-50 bg-white/80 backdrop-blur-md border-b border-zinc-100/60">
-        <a href="/"><img src="/Logo _V1_black.png" alt="E-Tario" className="h-4 md:h-6" /></a>
-      </nav>
+      <SiteHeader current="shop" />
 
       <div className="flex-1 flex items-center justify-center px-6 py-16">
         <div className="w-full max-w-sm text-center">

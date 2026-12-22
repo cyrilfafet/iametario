@@ -1,6 +1,7 @@
 "use client";
 import { useState, useRef, Suspense } from "react";
-import Footer from "@/components/Footer";
+import SiteHeader from "@/components/site/SiteHeader";
+import SiteFooter from "@/components/site/SiteFooter";
 
 const demos = [
   {
@@ -83,7 +84,7 @@ function WaveformBars({ count = 36, flip = false }: { count?: number; flip?: boo
       style={{ transform: flip ? "scaleX(-1)" : undefined }}
     >
       {heights.slice(0, count).map((h, i) => (
-        <rect key={i} x={i * 9 + 1} y={(100 - h) / 2} width={6} height={h} rx={2} fill="#B8936A" opacity={0.5 + (i / count) * 0.35} />
+        <rect key={i} x={i * 9 + 1} y={(100 - h) / 2} width={6} height={h} rx={2} fill="var(--orange)" opacity={0.5 + (i / count) * 0.35} />
       ))}
     </svg>
   );
@@ -95,7 +96,6 @@ function ServicesInner() {
   const [progress, setProgress] = useState<number[]>(demos.map(() => 0));
   const [durations, setDurations] = useState<number[]>(demos.map(() => 0));
   const audioRefs = useRef<(HTMLAudioElement | null)[]>([]);
-  const [menuOpen, setMenuOpen] = useState(false);
   const [openFaq, setOpenFaq] = useState<number | null>(null);
   const [showFaq, setShowFaq] = useState(false);
   const [nom, setNom] = useState("");
@@ -134,34 +134,9 @@ function ServicesInner() {
   };
 
   return (
-    <main className="min-h-screen text-zinc-100 flex flex-col" style={{ backgroundColor: "#0D0B08" }}>
+    <main className="min-h-screen text-zinc-100 flex flex-col" style={{ backgroundColor: "var(--dark)" }}>
 
-      {/* Nav */}
-      <nav className="flex items-center justify-between px-8 py-6 sticky top-0 z-50 border-b backdrop-blur-md" style={{ backgroundColor: "rgba(13,11,8,0.85)", borderColor: "rgba(184,147,106,0.15)" }}>
-        <a href="/"><img src="/Logo _V1_black.png" alt="E-Tario" className="h-4 md:h-6 invert" /></a>
-        <div className="hidden md:flex gap-8 text-sm" style={{ color: "rgba(245,239,228,0.5)" }}>
-          <a href="/" className="hover:text-white transition-colors" style={{ fontFamily: "var(--font-syne)" }}>ACCUEIL</a>
-          <a href="/services" className="font-semibold" style={{ color: "#B8936A", fontFamily: "var(--font-syne)" }}>SERVICES</a>
-          <a href="/formations" className="hover:text-white transition-colors" style={{ fontFamily: "var(--font-syne)" }}>PASS IT ON</a>
-          <a href="/shop" className="hover:text-white transition-colors" style={{ fontFamily: "var(--font-syne)" }}>SHOP</a>
-          <a href="/contact" className="hover:text-white transition-colors" style={{ fontFamily: "var(--font-syne)" }}>CONTACT</a>
-        </div>
-        <button onClick={() => setMenuOpen(!menuOpen)} className="md:hidden flex flex-col gap-1.5">
-          <span className={`w-6 h-px transition-all ${menuOpen ? "rotate-45 translate-y-2" : ""}`} style={{ backgroundColor: "#B8936A" }} />
-          <span className={`w-6 h-px transition-all ${menuOpen ? "opacity-0" : ""}`} style={{ backgroundColor: "#B8936A" }} />
-          <span className={`w-6 h-px transition-all ${menuOpen ? "-rotate-45 -translate-y-2" : ""}`} style={{ backgroundColor: "#B8936A" }} />
-        </button>
-      </nav>
-
-      {menuOpen && (
-        <div className="md:hidden flex flex-col items-center gap-6 py-8 border-b text-sm" style={{ borderColor: "rgba(184,147,106,0.15)", color: "rgba(245,239,228,0.6)", backgroundColor: "#0D0B08" }}>
-          <a href="/" onClick={() => setMenuOpen(false)} className="hover:text-white transition-colors">ACCUEIL</a>
-          <a href="/services" onClick={() => setMenuOpen(false)} style={{ color: "#B8936A" }}>SERVICES</a>
-          <a href="/formations" onClick={() => setMenuOpen(false)} className="hover:text-white transition-colors">PASS IT ON</a>
-          <a href="/shop" onClick={() => setMenuOpen(false)} className="hover:text-white transition-colors">SHOP</a>
-          <a href="/contact" onClick={() => setMenuOpen(false)} className="hover:text-white transition-colors">CONTACT</a>
-        </div>
-      )}
+      <SiteHeader current="services" />
 
       {/* Hero */}
       <section className="relative flex flex-col items-center justify-center px-8 py-20 overflow-hidden" style={{ minHeight: 480 }}>
@@ -171,14 +146,14 @@ function ServicesInner() {
         <div className="hidden md:block absolute right-0 top-0 h-full" style={{ width: 280, opacity: 0.9 }}>
           <WaveformBars count={36} flip />
         </div>
-        <div className="absolute inset-0 pointer-events-none" style={{ background: "radial-gradient(ellipse 60% 100% at 50% 50%, #0D0B08 60%, transparent 100%)" }} />
+        <div className="absolute inset-0 pointer-events-none" style={{ background: "radial-gradient(ellipse 60% 100% at 50% 50%, #171817 60%, transparent 100%)" }} />
 
         <div className="relative z-10 text-center max-w-xl mx-auto mb-14">
-          <p className="text-xs tracking-widest uppercase mb-4" style={{ color: "#B8936A" }}>Services Audio</p>
-          <h1 className="text-4xl md:text-5xl mb-4 leading-tight" style={{ color: "#F5EFE4", fontFamily: "var(--font-cormorant)", fontWeight: 300, fontSize: "clamp(2.8rem, 6vw, 4.5rem)" }}>
+          <p className="text-xs tracking-widest uppercase mb-4" style={{ color: "var(--orange)" }}>Services Audio</p>
+          <h1 className="text-4xl md:text-5xl mb-4 leading-tight" style={{ color: "#f5f1eb", fontFamily: "var(--font-jost)", fontWeight: 500, letterSpacing: "-0.04em", fontSize: "clamp(2.8rem, 6vw, 4.5rem)" }}>
             Le bon son,<br />sur mesure.
           </h1>
-          <p style={{ color: "rgba(245,239,228,0.55)", fontSize: 15 }}>Production soignée · Livrée en 10 jours · 3 révisions incluses</p>
+          <p style={{ color: "rgba(245,241,235,0.55)", fontSize: 15 }}>Production soignée · Livrée en 10 jours · 3 révisions incluses</p>
         </div>
 
         <div className="relative z-10 grid grid-cols-1 md:grid-cols-3 gap-4 w-full max-w-3xl mx-auto">
@@ -186,13 +161,13 @@ function ServicesInner() {
             <a
               key={i} href="#commander"
               className="flex flex-col items-center text-center px-6 py-8 rounded-2xl transition-all group"
-              style={{ backgroundColor: "rgba(255,255,255,0.03)", border: "1px solid rgba(184,147,106,0.25)" }}
-              onMouseEnter={e => { (e.currentTarget as HTMLAnchorElement).style.borderColor = "rgba(184,147,106,0.6)"; (e.currentTarget as HTMLAnchorElement).style.backgroundColor = "rgba(184,147,106,0.07)"; }}
-              onMouseLeave={e => { (e.currentTarget as HTMLAnchorElement).style.borderColor = "rgba(184,147,106,0.25)"; (e.currentTarget as HTMLAnchorElement).style.backgroundColor = "rgba(255,255,255,0.03)"; }}
+              style={{ backgroundColor: "rgba(255,255,255,0.03)", border: "1px solid rgba(213,142,76,0.25)" }}
+              onMouseEnter={e => { (e.currentTarget as HTMLAnchorElement).style.borderColor = "rgba(213,142,76,0.6)"; (e.currentTarget as HTMLAnchorElement).style.backgroundColor = "rgba(213,142,76,0.07)"; }}
+              onMouseLeave={e => { (e.currentTarget as HTMLAnchorElement).style.borderColor = "rgba(213,142,76,0.25)"; (e.currentTarget as HTMLAnchorElement).style.backgroundColor = "rgba(255,255,255,0.03)"; }}
             >
-              <span style={{ color: "#B8936A" }} className="mb-4 opacity-80 group-hover:opacity-100 transition-opacity">{s.icon}</span>
-              <h3 className="text-base mb-2" style={{ color: "#F5EFE4", fontFamily: "var(--font-cormorant)", fontWeight: 500, letterSpacing: "0.02em" }}>{s.title}</h3>
-              <p className="text-xs leading-relaxed" style={{ color: "rgba(245,239,228,0.5)" }}>{s.desc}</p>
+              <span style={{ color: "var(--orange)" }} className="mb-4 opacity-80 group-hover:opacity-100 transition-opacity">{s.icon}</span>
+              <h3 className="text-base mb-2" style={{ color: "#f5f1eb", fontFamily: "var(--font-jost)", fontWeight: 500, letterSpacing: "0.02em" }}>{s.title}</h3>
+              <p className="text-xs leading-relaxed" style={{ color: "rgba(245,241,235,0.5)" }}>{s.desc}</p>
             </a>
           ))}
         </div>
@@ -201,18 +176,18 @@ function ServicesInner() {
           <a
             href="#commander"
             className="inline-block px-8 py-3 text-xs font-semibold tracking-widest uppercase transition-all"
-            style={{ backgroundColor: "#B8936A", color: "#0D0B08", borderRadius: 2 }}
-            onMouseEnter={e => { (e.currentTarget as HTMLAnchorElement).style.backgroundColor = "#C9A96E"; }}
-            onMouseLeave={e => { (e.currentTarget as HTMLAnchorElement).style.backgroundColor = "#B8936A"; }}
+            style={{ backgroundColor: "var(--orange)", color: "var(--dark)", borderRadius: 2 }}
+            onMouseEnter={e => { (e.currentTarget as HTMLAnchorElement).style.backgroundColor = "var(--orange-light)"; }}
+            onMouseLeave={e => { (e.currentTarget as HTMLAnchorElement).style.backgroundColor = "var(--orange)"; }}
           >
             Lancer un projet
           </a>
           <a
             href="/shop"
             className="inline-block px-8 py-3 text-xs font-semibold tracking-widest uppercase transition-all"
-            style={{ border: "1px solid rgba(184,147,106,0.45)", color: "#B8936A", borderRadius: 2 }}
-            onMouseEnter={e => { const el = e.currentTarget as HTMLAnchorElement; el.style.borderColor = "#B8936A"; el.style.backgroundColor = "rgba(184,147,106,0.08)"; }}
-            onMouseLeave={e => { const el = e.currentTarget as HTMLAnchorElement; el.style.borderColor = "rgba(184,147,106,0.45)"; el.style.backgroundColor = "transparent"; }}
+            style={{ border: "1px solid rgba(213,142,76,0.45)", color: "var(--orange)", borderRadius: 2 }}
+            onMouseEnter={e => { const el = e.currentTarget as HTMLAnchorElement; el.style.borderColor = "var(--orange)"; el.style.backgroundColor = "rgba(213,142,76,0.08)"; }}
+            onMouseLeave={e => { const el = e.currentTarget as HTMLAnchorElement; el.style.borderColor = "rgba(213,142,76,0.45)"; el.style.backgroundColor = "transparent"; }}
           >
             Explorer le shop
           </a>
@@ -220,11 +195,11 @@ function ServicesInner() {
       </section>
 
       {/* Séparateur */}
-      <div className="w-full h-px" style={{ background: "linear-gradient(to right, transparent, rgba(184,147,106,0.3), transparent)" }} />
+      <div className="w-full h-px" style={{ background: "linear-gradient(to right, transparent, rgba(213,142,76,0.3), transparent)" }} />
 
       {/* Démos — coverflow 1 carte centrée */}
       <section className="py-16">
-        <p className="text-xs tracking-widest uppercase mb-10 text-center px-8" style={{ color: "rgba(245,239,228,0.4)" }}>Exemples de réalisations</p>
+        <p className="text-xs tracking-widest uppercase mb-10 text-center px-8" style={{ color: "rgba(245,241,235,0.4)" }}>Exemples de réalisations</p>
 
         {/* Coverflow */}
         <div style={{ overflow: "hidden", perspective: "1100px", perspectiveOrigin: "50% 40%" }}>
@@ -269,48 +244,48 @@ function ServicesInner() {
                   pointerEvents: isActive ? "auto" : "none",
                   visibility: isVisible ? "visible" : "hidden",
                 }}>
-                  <div className="flex flex-col gap-4 p-5 rounded-2xl" style={{ width: "min(340px, calc(100% - 48px))", backgroundColor: "rgba(255,255,255,0.03)", border: "1px solid rgba(184,147,106,0.18)" }}>
+                  <div className="flex flex-col gap-4 p-5 rounded-2xl" style={{ width: "min(340px, calc(100% - 48px))", backgroundColor: "rgba(255,255,255,0.03)", border: "1px solid rgba(213,142,76,0.18)" }}>
                     {/* Brief */}
                     <div className="flex items-start gap-3">
-                      <div className="w-7 h-7 rounded-full flex items-center justify-center text-xs flex-shrink-0 font-semibold" style={{ backgroundColor: "rgba(184,147,106,0.15)", color: "#B8936A" }}>
+                      <div className="w-7 h-7 rounded-full flex items-center justify-center text-xs flex-shrink-0 font-semibold" style={{ backgroundColor: "rgba(213,142,76,0.15)", color: "var(--orange)" }}>
                         {demo.client[0]}
                       </div>
                       <div>
-                        <p className="text-xs mb-1.5" style={{ color: "rgba(245,239,228,0.35)" }}>{demo.client}</p>
-                        <p className="text-sm leading-relaxed italic" style={{ color: "rgba(245,239,228,0.65)" }}>{demo.brief}</p>
+                        <p className="text-xs mb-1.5" style={{ color: "rgba(245,241,235,0.35)" }}>{demo.client}</p>
+                        <p className="text-sm leading-relaxed italic" style={{ color: "rgba(245,241,235,0.65)" }}>{demo.brief}</p>
                       </div>
                     </div>
                     {/* Player */}
-                    <div className="rounded-xl px-4 py-3" style={{ backgroundColor: "rgba(184,147,106,0.05)", border: "1px solid rgba(184,147,106,0.15)" }}>
+                    <div className="rounded-xl px-4 py-3" style={{ backgroundColor: "rgba(213,142,76,0.05)", border: "1px solid rgba(213,142,76,0.15)" }}>
                       <div className="flex items-center gap-3 mb-3">
                         <button
                           onClick={() => togglePlay(index)}
                           className="w-8 h-8 rounded-full flex items-center justify-center transition-all flex-shrink-0"
-                          style={{ border: "1px solid rgba(184,147,106,0.4)" }}
-                          onMouseEnter={e => { const b = e.currentTarget as HTMLButtonElement; b.style.borderColor = "#B8936A"; b.style.backgroundColor = "rgba(184,147,106,0.12)"; }}
-                          onMouseLeave={e => { const b = e.currentTarget as HTMLButtonElement; b.style.borderColor = "rgba(184,147,106,0.4)"; b.style.backgroundColor = "transparent"; }}
+                          style={{ border: "1px solid rgba(213,142,76,0.4)" }}
+                          onMouseEnter={e => { const b = e.currentTarget as HTMLButtonElement; b.style.borderColor = "var(--orange)"; b.style.backgroundColor = "rgba(213,142,76,0.12)"; }}
+                          onMouseLeave={e => { const b = e.currentTarget as HTMLButtonElement; b.style.borderColor = "rgba(213,142,76,0.4)"; b.style.backgroundColor = "transparent"; }}
                         >
                           {playing === index ? (
                             <span className="w-3 h-3 flex gap-0.5">
-                              <span className="w-1 h-full rounded-sm" style={{ backgroundColor: "#B8936A" }} />
-                              <span className="w-1 h-full rounded-sm" style={{ backgroundColor: "#B8936A" }} />
+                              <span className="w-1 h-full rounded-sm" style={{ backgroundColor: "var(--orange)" }} />
+                              <span className="w-1 h-full rounded-sm" style={{ backgroundColor: "var(--orange)" }} />
                             </span>
                           ) : (
-                            <span className="w-0 h-0 border-t-4 border-b-4 border-l-8 border-transparent ml-0.5" style={{ borderLeftColor: "#B8936A" }} />
+                            <span className="w-0 h-0 border-t-4 border-b-4 border-l-8 border-transparent ml-0.5" style={{ borderLeftColor: "var(--orange)" }} />
                           )}
                         </button>
                         <div className="flex-1 min-w-0">
-                          <p className="text-sm font-medium truncate" style={{ color: "#F5EFE4" }}>{demo.title}</p>
-                          <span className="text-xs rounded-full px-2 py-0.5" style={{ color: "#B8936A", border: "1px solid rgba(184,147,106,0.35)" }}>{demo.tag}</span>
+                          <p className="text-sm font-medium truncate" style={{ color: "#f5f1eb" }}>{demo.title}</p>
+                          <span className="text-xs rounded-full px-2 py-0.5" style={{ color: "var(--orange)", border: "1px solid rgba(213,142,76,0.35)" }}>{demo.tag}</span>
                         </div>
                       </div>
                       <input
                         type="range" min={0} max={100} value={progress[index]}
                         onChange={(e) => handleSeek(index, e)}
                         className="w-full h-1 cursor-pointer"
-                        style={{ accentColor: "#B8936A" }}
+                        style={{ accentColor: "var(--orange)" }}
                       />
-                      <div className="flex justify-between text-xs mt-1" style={{ color: "rgba(245,239,228,0.3)" }}>
+                      <div className="flex justify-between text-xs mt-1" style={{ color: "rgba(245,241,235,0.3)" }}>
                         <span>{fmt((progress[index] / 100) * durations[index])}</span>
                         <span>{fmt(durations[index])}</span>
                       </div>
@@ -338,13 +313,13 @@ function ServicesInner() {
             onClick={() => setDemoPage(p => Math.max(0, p - 1))}
             disabled={demoPage === 0}
             className="w-9 h-9 rounded-full flex items-center justify-center transition-all disabled:opacity-20"
-            style={{ border: "1px solid rgba(184,147,106,0.35)", color: "#B8936A" }}
+            style={{ border: "1px solid rgba(213,142,76,0.35)", color: "var(--orange)" }}
           >‹</button>
           <div className="flex gap-2">
             {demos.map((_, p) => (
               <button key={p} onClick={() => setDemoPage(p)}
                 className="rounded-full transition-all"
-                style={{ width: demoPage === p ? 20 : 7, height: 7, backgroundColor: demoPage === p ? "#B8936A" : "rgba(184,147,106,0.25)" }}
+                style={{ width: demoPage === p ? 20 : 7, height: 7, backgroundColor: demoPage === p ? "var(--orange)" : "rgba(213,142,76,0.25)" }}
               />
             ))}
           </div>
@@ -352,12 +327,12 @@ function ServicesInner() {
             onClick={() => setDemoPage(p => Math.min(demos.length - 1, p + 1))}
             disabled={demoPage === demos.length - 1}
             className="w-9 h-9 rounded-full flex items-center justify-center transition-all disabled:opacity-20"
-            style={{ border: "1px solid rgba(184,147,106,0.35)", color: "#B8936A" }}
+            style={{ border: "1px solid rgba(213,142,76,0.35)", color: "var(--orange)" }}
           >›</button>
         </div>
       </section>
 
-      <div className="w-full h-px" style={{ background: "linear-gradient(to right, transparent, rgba(184,147,106,0.15), transparent)" }} />
+      <div className="w-full h-px" style={{ background: "linear-gradient(to right, transparent, rgba(213,142,76,0.15), transparent)" }} />
 
       {/* FAQ */}
       <section className="px-8 py-2">
@@ -366,11 +341,11 @@ function ServicesInner() {
             onClick={() => setShowFaq(!showFaq)}
             className="w-full flex items-center justify-between py-6"
           >
-            <p className="text-xs tracking-widest uppercase" style={{ color: "rgba(245,239,228,0.4)" }}>Questions fréquemment posées</p>
-            <span className={`transition-all duration-200 text-lg leading-none ${showFaq ? "rotate-45" : ""}`} style={{ color: "#B8936A" }}>+</span>
+            <p className="text-xs tracking-widest uppercase" style={{ color: "rgba(245,241,235,0.4)" }}>Questions fréquemment posées</p>
+            <span className={`transition-all duration-200 text-lg leading-none ${showFaq ? "rotate-45" : ""}`} style={{ color: "var(--orange)" }}>+</span>
           </button>
           {showFaq && (
-            <div className="flex flex-col pb-10" style={{ borderTop: "1px solid rgba(184,147,106,0.1)" }}>
+            <div className="flex flex-col pb-10" style={{ borderTop: "1px solid rgba(213,142,76,0.1)" }}>
               {[
                 { q: "Comment se passe la livraison ?", a: "Vos fichiers seront livrés par mail dans les 10 jours suivant le démarrage du projet, en formats WAV (haute qualité) et MP3 (qualité standard). Vos fichiers restent disponibles 1 an — vous pouvez me les redemander à tout moment en cas de perte." },
                 { q: "Est-ce que je peux fournir mes propres musiques ?", a: "Oui, la section « joindre un fichier » est prévue pour ça." },
@@ -380,16 +355,16 @@ function ServicesInner() {
                 { q: "Comment se passe le paiement ?", a: "Après confirmation de faisabilité, je vous envoie un devis et un lien de paiement sécurisé de 30€ pour valider le projet." },
                 { q: "Appliquez-vous une réduction pour plusieurs commandes ?", a: "Oui bien sûr. Vous êtes Wedding Planner et souhaitez une collaboration long terme ? Un arrangement est possible, tout comme si vous êtes DJ et souhaitez différentes intros pour vos prestations." },
               ].map(({ q, a }, i) => (
-                <div key={i} style={{ borderBottom: "1px solid rgba(184,147,106,0.08)" }}>
+                <div key={i} style={{ borderBottom: "1px solid rgba(213,142,76,0.08)" }}>
                   <button
                     onClick={() => setOpenFaq(openFaq === i ? null : i)}
                     className="w-full flex items-center justify-between py-5 text-left gap-4"
                   >
-                    <span className="text-sm font-medium transition-colors" style={{ color: openFaq === i ? "#F5EFE4" : "rgba(245,239,228,0.55)" }}>{q}</span>
-                    <span className={`transition-transform duration-200 text-lg leading-none flex-shrink-0 ${openFaq === i ? "rotate-45" : ""}`} style={{ color: "#B8936A" }}>+</span>
+                    <span className="text-sm font-medium transition-colors" style={{ color: openFaq === i ? "#f5f1eb" : "rgba(245,241,235,0.55)" }}>{q}</span>
+                    <span className={`transition-transform duration-200 text-lg leading-none flex-shrink-0 ${openFaq === i ? "rotate-45" : ""}`} style={{ color: "var(--orange)" }}>+</span>
                   </button>
                   {openFaq === i && (
-                    <p className="text-sm leading-relaxed pb-5" style={{ color: "rgba(245,239,228,0.45)" }}>{a}</p>
+                    <p className="text-sm leading-relaxed pb-5" style={{ color: "rgba(245,241,235,0.45)" }}>{a}</p>
                   )}
                 </div>
               ))}
@@ -398,14 +373,14 @@ function ServicesInner() {
         </div>
       </section>
 
-      <div className="w-full h-px" style={{ background: "linear-gradient(to right, transparent, rgba(184,147,106,0.15), transparent)" }} />
+      <div className="w-full h-px" style={{ background: "linear-gradient(to right, transparent, rgba(213,142,76,0.15), transparent)" }} />
 
       {/* Formulaire */}
       <section id="commander" className="px-8 py-24">
         <div className="max-w-xl mx-auto">
-          <p className="text-xs tracking-widest uppercase mb-4 text-center" style={{ color: "#B8936A" }}>Contact</p>
-          <h2 className="text-3xl mb-2 text-center" style={{ color: "#F5EFE4", fontFamily: "var(--font-cormorant)", fontWeight: 300, fontSize: "clamp(2rem, 4vw, 3rem)" }}>Un projet en tête ?</h2>
-          <p className="text-center mb-12 text-sm" style={{ color: "rgba(245,239,228,0.5)" }}>Réponse sous 48h · Livraison sous 10 jours · 3 révisions incluses</p>
+          <p className="text-xs tracking-widest uppercase mb-4 text-center" style={{ color: "var(--orange)" }}>Contact</p>
+          <h2 className="text-3xl mb-2 text-center" style={{ color: "#f5f1eb", fontFamily: "var(--font-jost)", fontWeight: 500, letterSpacing: "-0.04em", fontSize: "clamp(2rem, 4vw, 3rem)" }}>Un projet en tête ?</h2>
+          <p className="text-center mb-12 text-sm" style={{ color: "rgba(245,241,235,0.5)" }}>Réponse sous 48h · Livraison sous 10 jours · 3 révisions incluses</p>
 
           <form
             onSubmit={async (e) => {
@@ -430,17 +405,17 @@ function ServicesInner() {
               name="nom" type="text" placeholder="Votre nom" required
               value={nom} onChange={e => setNom(e.target.value)}
               className="px-5 py-4 text-sm focus:outline-none transition-colors"
-              style={{ backgroundColor: "rgba(255,255,255,0.03)", border: "1px solid rgba(184,147,106,0.2)", borderBottomWidth: 0, color: "#F5EFE4" }}
-              onFocus={e => { e.target.style.borderColor = "rgba(184,147,106,0.6)"; }}
-              onBlur={e => { e.target.style.borderColor = "rgba(184,147,106,0.2)"; }}
+              style={{ backgroundColor: "rgba(255,255,255,0.03)", border: "1px solid rgba(213,142,76,0.2)", borderBottomWidth: 0, color: "#f5f1eb" }}
+              onFocus={e => { e.target.style.borderColor = "rgba(213,142,76,0.6)"; }}
+              onBlur={e => { e.target.style.borderColor = "rgba(213,142,76,0.2)"; }}
             />
             <input
               name="email" type="email" placeholder="Votre email" required
               value={email} onChange={e => setEmail(e.target.value)}
               className="px-5 py-4 text-sm focus:outline-none transition-colors"
-              style={{ backgroundColor: "rgba(255,255,255,0.03)", border: "1px solid rgba(184,147,106,0.2)", borderBottomWidth: 0, color: "#F5EFE4" }}
-              onFocus={e => { e.target.style.borderColor = "rgba(184,147,106,0.6)"; }}
-              onBlur={e => { e.target.style.borderColor = "rgba(184,147,106,0.2)"; }}
+              style={{ backgroundColor: "rgba(255,255,255,0.03)", border: "1px solid rgba(213,142,76,0.2)", borderBottomWidth: 0, color: "#f5f1eb" }}
+              onFocus={e => { e.target.style.borderColor = "rgba(213,142,76,0.6)"; }}
+              onBlur={e => { e.target.style.borderColor = "rgba(213,142,76,0.2)"; }}
             />
             <textarea
               name="description"
@@ -448,11 +423,11 @@ function ServicesInner() {
               rows={5} required
               value={description} onChange={e => setDescription(e.target.value)}
               className="px-5 py-4 text-sm focus:outline-none transition-colors resize-none"
-              style={{ backgroundColor: "rgba(255,255,255,0.03)", border: "1px solid rgba(184,147,106,0.2)", borderBottomWidth: 0, color: "#F5EFE4" }}
-              onFocus={e => { e.target.style.borderColor = "rgba(184,147,106,0.6)"; }}
-              onBlur={e => { e.target.style.borderColor = "rgba(184,147,106,0.2)"; }}
+              style={{ backgroundColor: "rgba(255,255,255,0.03)", border: "1px solid rgba(213,142,76,0.2)", borderBottomWidth: 0, color: "#f5f1eb" }}
+              onFocus={e => { e.target.style.borderColor = "rgba(213,142,76,0.6)"; }}
+              onBlur={e => { e.target.style.borderColor = "rgba(213,142,76,0.2)"; }}
             />
-            <div className="px-5 py-4 flex flex-col gap-3" style={{ backgroundColor: "rgba(255,255,255,0.03)", border: "1px solid rgba(184,147,106,0.2)" }}>
+            <div className="px-5 py-4 flex flex-col gap-3" style={{ backgroundColor: "rgba(255,255,255,0.03)", border: "1px solid rgba(213,142,76,0.2)" }}>
               <input
                 id="fichier-input" name="fichier" type="file" multiple className="hidden"
                 onChange={e => {
@@ -467,9 +442,9 @@ function ServicesInner() {
               <label
                 htmlFor="fichier-input"
                 className="inline-flex items-center gap-2 text-xs cursor-pointer transition-colors self-start"
-                style={{ color: "rgba(245,239,228,0.4)", border: "1px solid rgba(184,147,106,0.25)", padding: "6px 14px" }}
-                onMouseEnter={e => { const l = e.currentTarget as HTMLLabelElement; l.style.color = "#B8936A"; l.style.borderColor = "#B8936A"; }}
-                onMouseLeave={e => { const l = e.currentTarget as HTMLLabelElement; l.style.color = "rgba(245,239,228,0.4)"; l.style.borderColor = "rgba(184,147,106,0.25)"; }}
+                style={{ color: "rgba(245,241,235,0.4)", border: "1px solid rgba(213,142,76,0.25)", padding: "6px 14px" }}
+                onMouseEnter={e => { const l = e.currentTarget as HTMLLabelElement; l.style.color = "var(--orange)"; l.style.borderColor = "var(--orange)"; }}
+                onMouseLeave={e => { const l = e.currentTarget as HTMLLabelElement; l.style.color = "rgba(245,241,235,0.4)"; l.style.borderColor = "rgba(213,142,76,0.25)"; }}
               >
                 <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
                 {files.length === 0 ? "Joindre des fichiers (optionnel)" : "Ajouter d'autres fichiers"}
@@ -484,22 +459,22 @@ function ServicesInner() {
                     return (
                       <div key={i} className="flex flex-col gap-1">
                         <div className="flex items-center justify-between gap-3">
-                          <span className="text-xs truncate max-w-[260px]" style={{ color: "rgba(245,239,228,0.7)" }}>{f.name}</span>
+                          <span className="text-xs truncate max-w-[260px]" style={{ color: "rgba(245,241,235,0.7)" }}>{f.name}</span>
                           <div className="flex items-center gap-2 flex-shrink-0">
-                            <span className="text-xs" style={{ color: "rgba(245,239,228,0.3)" }}>{sizeLabel}</span>
+                            <span className="text-xs" style={{ color: "rgba(245,241,235,0.3)" }}>{sizeLabel}</span>
                             <button
                               type="button"
                               onClick={() => setFiles(prev => prev.filter((_, j) => j !== i))}
                               className="text-xs transition-colors leading-none"
-                              style={{ color: "rgba(245,239,228,0.25)" }}
+                              style={{ color: "rgba(245,241,235,0.25)" }}
                               onMouseEnter={e => { (e.currentTarget as HTMLButtonElement).style.color = "rgba(255,100,100,0.6)"; }}
-                              onMouseLeave={e => { (e.currentTarget as HTMLButtonElement).style.color = "rgba(245,239,228,0.25)"; }}
+                              onMouseLeave={e => { (e.currentTarget as HTMLButtonElement).style.color = "rgba(245,241,235,0.25)"; }}
                             >✕</button>
                           </div>
                         </div>
                         {/* Barre chargée */}
-                        <div className="h-px w-full overflow-hidden" style={{ backgroundColor: "rgba(184,147,106,0.1)" }}>
-                          <div className="h-full" style={{ width: "100%", backgroundColor: "rgba(184,147,106,0.5)", animation: "fileLoaded 0.4s ease" }} />
+                        <div className="h-px w-full overflow-hidden" style={{ backgroundColor: "rgba(213,142,76,0.1)" }}>
+                          <div className="h-full" style={{ width: "100%", backgroundColor: "rgba(213,142,76,0.5)", animation: "fileLoaded 0.4s ease" }} />
                         </div>
                       </div>
                     );
@@ -513,26 +488,26 @@ function ServicesInner() {
                 type="submit"
                 disabled={formStatus === "loading" || formStatus === "success"}
                 className="px-7 py-3 text-xs font-semibold tracking-widest uppercase transition-all disabled:opacity-50"
-                style={{ border: "1px solid #B8936A", color: "#B8936A" }}
-                onMouseEnter={e => { if (formStatus === "idle" || formStatus === "error") { const b = e.currentTarget as HTMLButtonElement; b.style.backgroundColor = "#B8936A"; b.style.color = "#0D0B08"; } }}
-                onMouseLeave={e => { const b = e.currentTarget as HTMLButtonElement; b.style.backgroundColor = "transparent"; b.style.color = "#B8936A"; }}
+                style={{ border: "1px solid #d58e4c", color: "var(--orange)" }}
+                onMouseEnter={e => { if (formStatus === "idle" || formStatus === "error") { const b = e.currentTarget as HTMLButtonElement; b.style.backgroundColor = "var(--orange)"; b.style.color = "var(--dark)"; } }}
+                onMouseLeave={e => { const b = e.currentTarget as HTMLButtonElement; b.style.backgroundColor = "transparent"; b.style.color = "var(--orange)"; }}
               >
                 {formStatus === "loading" ? "Envoi…" : "Envoyer"}
               </button>
-              <p className="text-xs" style={{ color: "rgba(245,239,228,0.3)" }}>Devis personnalisé · Acompte de 30€ à la confirmation</p>
+              <p className="text-xs" style={{ color: "rgba(245,241,235,0.3)" }}>Devis personnalisé · Acompte de 30€ à la confirmation</p>
             </div>
 
             {formStatus === "success" && (
               <div
                 className="mt-6 px-5 py-4"
                 style={{
-                  backgroundColor: "rgba(184,147,106,0.07)",
-                  border: "1px solid rgba(184,147,106,0.3)",
+                  backgroundColor: "rgba(213,142,76,0.07)",
+                  border: "1px solid rgba(213,142,76,0.3)",
                   animation: "fadeIn 0.4s ease",
                 }}
               >
-                <p className="text-sm" style={{ color: "#B8936A" }}>Message envoyé.</p>
-                <p className="text-xs mt-1" style={{ color: "rgba(245,239,228,0.45)" }}>Je vous réponds sous 48h.</p>
+                <p className="text-sm" style={{ color: "var(--orange)" }}>Message envoyé.</p>
+                <p className="text-xs mt-1" style={{ color: "rgba(245,241,235,0.45)" }}>Je vous réponds sous 48h.</p>
               </div>
             )}
             {formStatus === "error" && (
@@ -545,14 +520,14 @@ function ServicesInner() {
                 }}
               >
                 <p className="text-sm" style={{ color: "rgba(255,150,150,0.8)" }}>Erreur lors de l'envoi.</p>
-                <p className="text-xs mt-1" style={{ color: "rgba(245,239,228,0.4)" }}>Réessayez ou écrivez directement à <span style={{ color: "#B8936A" }}>contact@iametario.com</span>.</p>
+                <p className="text-xs mt-1" style={{ color: "rgba(245,241,235,0.4)" }}>Réessayez ou écrivez directement à <span style={{ color: "var(--orange)" }}>contact@iametario.com</span>.</p>
               </div>
             )}
           </form>
         </div>
       </section>
 
-      <Footer />
+      <SiteFooter />
     </main>
   );
 }

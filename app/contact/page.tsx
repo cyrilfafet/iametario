@@ -1,109 +1,110 @@
 "use client";
+import Link from "next/link";
 import { useState } from "react";
-import Footer from "@/components/Footer";
+import SiteHeader from "@/components/site/SiteHeader";
+import SiteFooter from "@/components/site/SiteFooter";
+import { CONTACT, SOCIALS } from "@/components/site/data";
+import ui from "@/components/site/ui.module.css";
+
+const field =
+  "w-full bg-transparent border-0 border-b border-zinc-300 px-0 py-3 text-base text-ink placeholder-zinc-400 rounded-none transition-colors hover:border-orange focus:border-orange focus:outline-none";
+const label = "block text-[.68rem] font-medium tracking-[.16em] uppercase text-zinc-500";
 
 export default function Contact() {
-  const [menuOpen, setMenuOpen] = useState(false);
   const [sent, setSent] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [error, setError] = useState(false);
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setLoading(true);
-    const formData = new FormData(e.currentTarget);
-    const res = await fetch("/api/contact", { method: "POST", body: formData });
-    const data = await res.json();
+    setError(false);
+    try {
+      const formData = new FormData(e.currentTarget);
+      const res = await fetch("/api/contact", { method: "POST", body: formData });
+      const data = await res.json();
+      if (data.success) setSent(true);
+      else setError(true);
+    } catch {
+      setError(true);
+    }
     setLoading(false);
-    if (data.success) setSent(true);
-    else alert("Erreur lors de l'envoi. Réessayez ou écrivez-moi directement.");
   };
 
   return (
-    <main className="min-h-screen bg-white text-zinc-900 flex flex-col">
+    <main className="min-h-screen flex flex-col bg-paper text-ink">
+      <SiteHeader current="contact" />
 
-      <nav className="flex items-center justify-between px-8 py-6 sticky top-0 z-50 bg-zinc-50/80 backdrop-blur-md border-b border-zinc-100/60">
-        <a href="/"><img src="/Logo _V1_black.png" alt="E-Tario" className="h-4 md:h-6" /></a>
-        <div className="hidden md:flex gap-8 text-sm text-zinc-500">
-          <a href="/" className="hover:text-blue-500 transition-colors">ACCUEIL</a>
-          <a href="/services" className="hover:text-indigo-400 transition-colors">SERVICES</a>
-          <a href="/formations" className="hover:text-violet-400 transition-colors">PASS IT ON</a>
-          
-          <a href="/shop" className="hover:text-zinc-900 transition-colors">SHOP</a>
-          <a href="/contact" className="text-blue-500">CONTACT</a>
-        </div>
-        <button onClick={() => setMenuOpen(!menuOpen)} className="md:hidden flex flex-col gap-1.5">
-          <span className={`w-6 h-px bg-zinc-900 transition-all ${menuOpen ? "rotate-45 translate-y-2" : ""}`} />
-          <span className={`w-6 h-px bg-zinc-900 transition-all ${menuOpen ? "opacity-0" : ""}`} />
-          <span className={`w-6 h-px bg-zinc-900 transition-all ${menuOpen ? "-rotate-45 -translate-y-2" : ""}`} />
-        </button>
-      </nav>
+      <section className="flex-1 py-16 md:py-28">
+        <div className={`${ui.wrap} grid gap-14 md:grid-cols-[1fr_1.05fr] md:gap-[7vw]`}>
+          <div>
+            <div className={ui.eyebrow}>Contact</div>
+            <span className={ui.accent} />
+            <h1 className={ui.h1}>Bonjour.</h1>
+            <p className="mt-6 max-w-md text-zinc-500">
+              Une question, un projet, une collaboration : je réponds sous 48 h. Pour une date, le formulaire de booking est sur la{" "}
+              <Link href="/#contact" className="underline underline-offset-4 hover:text-orange-ink">page d&apos;accueil</Link>.
+            </p>
 
-      {menuOpen && (
-        <div className="md:hidden flex flex-col items-center gap-6 py-8 border-b border-zinc-100 text-sm text-zinc-500">
-          <a href="/" onClick={() => setMenuOpen(false)} className="hover:text-blue-500 transition-colors">ACCUEIL</a>
-          <a href="/services" onClick={() => setMenuOpen(false)} className="hover:text-indigo-400 transition-colors">SERVICES</a>
-          <a href="/formations" onClick={() => setMenuOpen(false)} className="hover:text-violet-400 transition-colors">PASS IT ON</a>
-          <a href="/shop" onClick={() => setMenuOpen(false)} className="hover:text-zinc-900 transition-colors">SHOP</a>
-          <a href="/contact" onClick={() => setMenuOpen(false)} className="text-blue-500">CONTACT</a>
-        </div>
-      )}
-
-      <section className="flex-1 flex items-center justify-center px-8 py-20">
-        <div className="w-full max-w-lg">
-          <p className="text-zinc-500 text-sm tracking-widest uppercase mb-4 text-center">Contact</p>
-          <h1 className="text-4xl font-bold mb-2 text-center">Bonjour.</h1>
-          <p className="text-zinc-500 text-center mb-12">Une question, un projet, une collaboration — je vous réponds sous 48h.</p>
-
-          {sent ? (
-            <div className="border border-blue-500 rounded-2xl px-8 py-10 text-center">
-              <p className="text-blue-500 font-semibold text-lg mb-2">Message reçu ✓</p>
-              <p className="text-zinc-500 text-sm">Merci ! Je vous réponds dans les meilleurs délais.</p>
+            <div className="mt-10 border-t border-line">
+              <a href={`mailto:${CONTACT.email}`} className="flex items-center justify-between gap-4 border-b border-line py-4 transition-colors hover:text-orange-ink">
+                <span className="text-[.7rem] tracking-[.16em] uppercase text-zinc-500">Email</span>
+                <span>{CONTACT.email}</span>
+              </a>
+              <a href={CONTACT.phoneHref} className="flex items-center justify-between gap-4 border-b border-line py-4 transition-colors hover:text-orange-ink">
+                <span className="text-[.7rem] tracking-[.16em] uppercase text-zinc-500">Téléphone</span>
+                <span>{CONTACT.phone}</span>
+              </a>
             </div>
-          ) : (
-            <form onSubmit={handleSubmit} className="flex flex-col gap-4">
-              <input type="hidden" name="source" value="contact" />
-              <input
-                name="nom"
-                type="text"
-                placeholder="Votre nom"
-                required
-                className="bg-zinc-50 border border-zinc-200 rounded-xl px-5 py-4 text-sm text-zinc-900 placeholder-zinc-400 focus:outline-none focus:border-blue-500 transition-colors"
-              />
-              <input
-                name="email"
-                type="email"
-                placeholder="Votre email"
-                required
-                className="bg-zinc-50 border border-zinc-200 rounded-xl px-5 py-4 text-sm text-zinc-900 placeholder-zinc-400 focus:outline-none focus:border-blue-500 transition-colors"
-              />
-              <input
-                name="prestation"
-                type="text"
-                placeholder="Sujet"
-                required
-                className="bg-zinc-50 border border-zinc-200 rounded-xl px-5 py-4 text-sm text-zinc-900 placeholder-zinc-400 focus:outline-none focus:border-blue-500 transition-colors"
-              />
-              <textarea
-                name="description"
-                placeholder="Votre message"
-                rows={5}
-                required
-                className="bg-zinc-50 border border-zinc-200 rounded-xl px-5 py-4 text-sm text-zinc-900 placeholder-zinc-400 focus:outline-none focus:border-blue-500 transition-colors resize-none"
-              />
-              <button
-                type="submit"
-                disabled={loading}
-                className="bg-blue-500 text-white px-6 py-4 rounded-xl text-xs font-semibold tracking-widest uppercase hover:bg-blue-400 transition-colors mt-2 disabled:opacity-50"
-              >
-                {loading ? "Envoi…" : "Envoyer"}
-              </button>
-            </form>
-          )}
+            <div className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm">
+              {SOCIALS.map((s) => (
+                <a key={s.name} href={s.href} target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-orange-ink">{s.name}</a>
+              ))}
+            </div>
+          </div>
+
+          <div className="border border-line bg-white/40 p-7 md:p-10">
+            {sent ? (
+              <div role="status">
+                <p className="mb-2 text-xl font-medium text-orange-ink">Message reçu ✓</p>
+                <p className="text-zinc-500">Merci ! Je vous réponds dans les meilleurs délais.</p>
+              </div>
+            ) : (
+              <form onSubmit={handleSubmit} className="flex flex-col gap-6">
+                <input type="hidden" name="source" value="contact" />
+                <div>
+                  <label htmlFor="c-nom" className={label}>Votre nom</label>
+                  <input id="c-nom" name="nom" type="text" required autoComplete="name" className={field} />
+                </div>
+                <div>
+                  <label htmlFor="c-email" className={label}>Votre email</label>
+                  <input id="c-email" name="email" type="email" required autoComplete="email" className={field} />
+                </div>
+                <div>
+                  <label htmlFor="c-sujet" className={label}>Sujet</label>
+                  <input id="c-sujet" name="prestation" type="text" required className={field} />
+                </div>
+                <div>
+                  <label htmlFor="c-msg" className={label}>Votre message</label>
+                  <textarea id="c-msg" name="description" rows={5} required className={`${field} resize-none`} />
+                </div>
+                <div className="mt-2 flex flex-wrap items-center gap-4">
+                  <button type="submit" disabled={loading} className={`${ui.btn} ${ui.solidDark}`}>
+                    {loading ? "Envoi…" : "Envoyer"}
+                  </button>
+                  {error && (
+                    <p role="alert" className="text-sm text-orange-ink">
+                      L&apos;envoi a échoué. Réessayez ou écrivez-moi à {CONTACT.email}.
+                    </p>
+                  )}
+                </div>
+              </form>
+            )}
+          </div>
         </div>
       </section>
 
-      <Footer />
-
+      <SiteFooter />
     </main>
   );
 }

@@ -1,22 +1,26 @@
 "use client";
 import Image from "next/image";
-import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "@/lib/i18n";
+import { fr } from "@/locales/fr";
+import SiteHeader from "@/components/site/SiteHeader";
+import SiteFooter from "@/components/site/SiteFooter";
+import { CONTACT, LOGO, PRESSKIT, SOCIALS } from "@/components/site/data";
+import ui from "@/components/site/ui.module.css";
 import styles from "./home.module.css";
 
-const LOGO = "/Logo _V1_black.png";
-const PRESSKIT = "/epk/etario-presskit-2027.pdf";
+/** Vidéo « Who is E-Tario » (reel Instagram, 30 s). */
+const WHOIS_URL = "https://www.instagram.com/p/DN-wEyjjGH6/";
+const WHOIS_EMBED = `${WHOIS_URL}embed/`;
 
 const SC_PARAMS = "&color=%23d58e4c&auto_play=true&hide_related=false&show_comments=false&show_user=false&show_reposts=false&show_teaser=false&visual=false";
 const sc = (id: string) => `https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/soundcloud%253Atracks%253A${id}${SC_PARAMS}`;
 
-type Kind = "audio" | "video" | "interview" | "social";
+type Kind = "audio" | "video" | "interview";
 type More = { id: string; kind: Kind; title: string; meta: string } & (
   | { type: "sc"; src: string }
   | { type: "yt"; videoId: string }
   | { type: "mp4"; src: string }
-  | { type: "link"; href: string }
 );
 
 const MORE: More[] = [
@@ -25,20 +29,11 @@ const MORE: More[] = [
   { id: "peggy", kind: "video", title: "Peggy Gou – Nanana (E-Tario Remix)", meta: "2025", type: "yt", videoId: "9x81NCHbXhU" },
   { id: "almanach", kind: "video", title: "E-Tario @ Almanach Festival", meta: "Live", type: "mp4", src: "https://pub-23c7de8a0b4249ae88f17836c36cce74.r2.dev/videos/extrait-pjanoo-linkin.mp4" },
   { id: "funradio", kind: "interview", title: "E-Tario @ Fun Radio Bourgogne", meta: "2026", type: "mp4", src: "https://pub-23c7de8a0b4249ae88f17836c36cce74.r2.dev/videos/interview-fun-radio-part1.mp4" },
-  { id: "insta", kind: "social", title: "E-Tario en live", meta: "2025", type: "link", href: "https://www.instagram.com/p/DN-wEyjjGH6/" },
-];
-
-const SOCIALS = [
-  { name: "Instagram", href: "https://www.instagram.com/etario_music/" },
-  { name: "TikTok", href: "https://www.tiktok.com/@etario_music" },
-  { name: "SoundCloud", href: "https://soundcloud.com/iametario" },
-  { name: "YouTube", href: "https://www.youtube.com/@E-TARIO" },
-  { name: "Spotify", href: "https://open.spotify.com/intl-fr/artist/5PRHGYHjRAJsxSiHWuBUVp?si=QOFkWIr5Q12Fn2TDoBzlKg" },
 ];
 
 type TLItem = { period: string; title: string; description: string; bullets: string[] };
 
-function Embed({ item }: { item: Exclude<More, { type: "link" }> }) {
+function Embed({ item }: { item: More }) {
   if (item.type === "sc") {
     return <iframe className={styles.embedAudio} src={item.src} title={item.title} allow="autoplay" loading="lazy" />;
   }
@@ -57,10 +52,10 @@ function Embed({ item }: { item: Exclude<More, { type: "link" }> }) {
 }
 
 export default function Home() {
-  const { t, lang, setLang } = useTranslation();
+  const { t, lang } = useTranslation();
   const h = t.home;
   const root = useRef<HTMLDivElement>(null);
-  const [menuOpen, setMenuOpen] = useState(false);
+  const [whoisOn, setWhoisOn] = useState(false);
   const [openMore, setOpenMore] = useState<string | null>(null);
 
   const [nom, setNom] = useState("");
@@ -89,8 +84,6 @@ export default function Home() {
     return () => io.disconnect();
   }, []);
 
-  const closeMenu = () => setMenuOpen(false);
-
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
     setStatus("sending");
@@ -107,45 +100,18 @@ export default function Home() {
   };
 
   const timeline = t.timeline as TLItem[];
-  const typeOptions = [t.booking.form_type_club, t.booking.form_type_festival, t.booking.form_type_private, t.booking.form_type_other];
+  // Le libellé suit la langue du visiteur ; la valeur envoyée par mail reste en français.
+  const typeKeys = ["hotel", "rooftop", "club", "festival", "private", "other"] as const;
+  const typeOptions = typeKeys.map((k) => ({
+    value: fr.booking[`form_type_${k}` as const],
+    label: t.booking[`form_type_${k}` as const],
+  }));
 
   return (
     <div ref={root} className={styles.page}>
       <a href="#main" className={styles.skip}>{h.skip}</a>
 
-      {/* Navigation */}
-      <header className={styles.header}>
-        <nav className={styles.nav} aria-label="Main navigation">
-          <a href="#top" className={styles.logo} onClick={closeMenu}>
-            <Image src={LOGO} alt="E-TARIO" width={1927} height={263} sizes="150px" />
-          </a>
-          <button
-            type="button"
-            className={styles.menuBtn}
-            aria-expanded={menuOpen}
-            aria-controls="site-links"
-            aria-label={menuOpen ? h.menu_close : h.menu_open}
-            onClick={() => setMenuOpen(!menuOpen)}
-          >
-            {menuOpen ? h.media.close : h.menu}
-          </button>
-          <div id="site-links" className={`${styles.navlinks} ${menuOpen ? styles.open : ""}`}>
-            <a href="#media" onClick={closeMenu}>{h.nav.media}</a>
-            <a href="#artist" onClick={closeMenu}>{h.nav.artist}</a>
-            <a href="#experience" onClick={closeMenu}>{h.nav.experience}</a>
-            <span className={styles.navSep} aria-hidden="true" />
-            <Link href="/services">{h.nav.services}</Link>
-            <Link href="/formations">{h.nav.pass}</Link>
-            <Link href="/shop">{h.nav.shop}</Link>
-            <div className={styles.lang} role="group" aria-label="Language">
-              <button type="button" aria-pressed={lang === "fr"} onClick={() => setLang("fr")}>FR</button>
-              <span aria-hidden="true">/</span>
-              <button type="button" aria-pressed={lang === "en"} onClick={() => setLang("en")}>EN</button>
-            </div>
-            <a href="#contact" className={`${styles.button} ${styles.solidDark} ${styles.navBooking}`} onClick={closeMenu}>{h.nav.booking}</a>
-          </div>
-        </nav>
-      </header>
+      <SiteHeader home current="home" />
 
       <main id="main">
         {/* Hero */}
@@ -153,7 +119,7 @@ export default function Home() {
           <div className={styles.heroPhoto}>
             <Image src="/epk/sunset-portrait.jpg" alt={h.hero.alt} fill preload sizes="(max-width: 650px) 100vw, 70vw" className={`${styles.cover} ${styles.heroImg}`} />
           </div>
-          <div className={`${styles.wrap} ${styles.heroInner}`}>
+          <div className={`${ui.wrap} ${styles.heroInner}`}>
             <div className={`${styles.heroLogo} ${styles.rise} ${styles.d1}`}>
               <Image src={LOGO} alt="E-TARIO" width={1927} height={263} sizes="390px" />
             </div>
@@ -163,25 +129,72 @@ export default function Home() {
             </h1>
             <p className={`${styles.heroSub} ${styles.rise} ${styles.d3}`}>{h.hero.sub}</p>
             <div className={`${styles.heroActions} ${styles.rise} ${styles.d4}`}>
-              <a className={`${styles.button} ${styles.solid}`} href="#media">{h.hero.cta_music}</a>
-              <a className={styles.button} href="#contact">{h.hero.cta_booking}</a>
+              <a className={`${ui.btn} ${ui.solid}`} href="#media">{h.hero.cta_music}</a>
+              <a className={ui.btn} href="#contact">{h.hero.cta_booking}</a>
             </div>
           </div>
           <div className={styles.heroBase}>{h.hero.base}</div>
+          <a className={styles.heroPress} href={PRESSKIT} download>
+            {h.hero.presskit} <span aria-hidden="true">↓</span>
+          </a>
         </section>
 
         <ul className={styles.strip} aria-label="Genres">
           {h.genres.map((g) => <li key={g}>{g}</li>)}
         </ul>
 
+        {/* Who is E-Tario */}
+        <section className={styles.whois} id="whois" aria-labelledby="whois-title">
+          <div className={`${ui.wrap} ${styles.whoisGrid}`}>
+            <div className={`${styles.whoisText} ${styles.reveal}`}>
+              <div className={ui.eyebrow}>{h.whois.eyebrow}</div>
+              <span className={ui.accent} />
+              <h2 id="whois-title" className={styles.whoisTitle}>
+                {h.whois.title[0]}
+                <span>{h.whois.title[1]}</span>
+              </h2>
+              <p className={styles.whoisLead}>{h.whois.text}</p>
+              <p className={styles.whoisNote}>{h.whois.note}</p>
+              <div className={styles.whoisActions}>
+                {!whoisOn && (
+                  <button type="button" className={`${ui.btn} ${ui.solid}`} onClick={() => setWhoisOn(true)}>
+                    <span aria-hidden="true">▶&nbsp;&nbsp;</span>{h.whois.play}
+                  </button>
+                )}
+                <a className={ui.btn} href={WHOIS_URL} target="_blank" rel="noopener noreferrer">{h.whois.instagram}</a>
+              </div>
+            </div>
+            <div className={`${styles.player} ${styles.reveal}`}>
+              {whoisOn ? (
+                <iframe
+                  className={styles.playerFrame}
+                  src={WHOIS_EMBED}
+                  title={h.whois.frame_title}
+                  allow="autoplay; encrypted-media; fullscreen; picture-in-picture"
+                  allowFullScreen
+                  scrolling="no"
+                />
+              ) : (
+                <button type="button" className={styles.poster} onClick={() => setWhoisOn(true)} aria-label={h.whois.play_label}>
+                  <span className={styles.posterWho} aria-hidden="true">WHO IS</span>
+                  <span className={styles.posterLogo}>
+                    <Image src={LOGO} alt="" width={1927} height={263} sizes="340px" />
+                  </span>
+                  <span className={styles.posterPlay} aria-hidden="true">▶</span>
+                </button>
+              )}
+            </div>
+          </div>
+        </section>
+
         {/* Media */}
         <section className={styles.section} id="media">
-          <div className={styles.wrap}>
+          <div className={ui.wrap}>
             <div className={`${styles.sectionTop} ${styles.reveal}`}>
               <div>
-                <div className={styles.eyebrow}>{h.media.eyebrow}</div>
-                <span className={styles.accent} />
-                <h2 className={styles.h2}>{h.media.title}</h2>
+                <div className={ui.eyebrow}>{h.media.eyebrow}</div>
+                <span className={ui.accent} />
+                <h2 className={ui.h2}>{h.media.title}</h2>
               </div>
               <p>{h.media.intro}</p>
             </div>
@@ -230,15 +243,11 @@ export default function Home() {
                           {item.title}
                           <span className={styles.moreMeta}>{item.meta}</span>
                         </span>
-                        {item.type === "link" ? (
-                          <a className={styles.mini} href={item.href} target="_blank" rel="noopener noreferrer">{h.media.open_instagram}</a>
-                        ) : (
-                          <button type="button" className={styles.mini} aria-expanded={open} aria-controls={`more-${item.id}`} onClick={() => setOpenMore(open ? null : item.id)}>
-                            {open ? h.media.close : h.media.play}
-                          </button>
-                        )}
+                        <button type="button" className={styles.mini} aria-expanded={open} aria-controls={`more-${item.id}`} onClick={() => setOpenMore(open ? null : item.id)}>
+                          {open ? h.media.close : h.media.play}
+                        </button>
                       </div>
-                      {item.type !== "link" && open && (
+                      {open && (
                         <div className={styles.embed} id={`more-${item.id}`}>
                           <Embed item={item} />
                         </div>
@@ -253,11 +262,11 @@ export default function Home() {
 
         {/* Artist */}
         <section className={`${styles.section} ${styles.stone}`} id="artist">
-          <div className={`${styles.wrap} ${styles.introGrid}`}>
+          <div className={`${ui.wrap} ${styles.introGrid}`}>
             <div className={`${styles.introText} ${styles.reveal}`}>
-              <div className={styles.eyebrow}>{h.artist.eyebrow}</div>
-              <span className={styles.accent} />
-              <h2 className={styles.h2}>{h.artist.title[0]}<br />{h.artist.title[1]}</h2>
+              <div className={ui.eyebrow}>{h.artist.eyebrow}</div>
+              <span className={ui.accent} />
+              <h2 className={ui.h2}>{h.artist.title[0]}<br />{h.artist.title[1]}</h2>
               <p>{h.artist.p1}</p>
               <p>{h.artist.p2}</p>
               <p>{h.artist.p3}</p>
@@ -271,14 +280,14 @@ export default function Home() {
 
         {/* Experience */}
         <section className={styles.section} id="experience">
-          <div className={styles.wrap}>
+          <div className={ui.wrap}>
             <div className={`${styles.sectionTop} ${styles.reveal}`}>
               <div>
-                <div className={styles.eyebrow}>{h.experience.eyebrow}</div>
-                <span className={styles.accent} />
-                <h2 className={styles.h2}>{h.experience.title}</h2>
+                <div className={ui.eyebrow}>{h.experience.eyebrow}</div>
+                <span className={ui.accent} />
+                <h2 className={ui.h2}>{h.experience.title}</h2>
               </div>
-              <a className={styles.button} href={PRESSKIT} download>{h.experience.download}</a>
+              <a className={ui.btn} href={PRESSKIT} download>{h.experience.download}</a>
             </div>
             <div className={`${styles.highlightGrid} ${styles.reveal}`}>
               {h.experience.highlights.map((x) => (
@@ -288,6 +297,15 @@ export default function Home() {
                   <span className={styles.meta}>{x.meta}</span>
                 </div>
               ))}
+            </div>
+            <div className={`${styles.support} ${styles.reveal}`}>
+              <div>
+                <span className={styles.label}>{h.experience.support.label}</span>
+                <span className={styles.supportLead}>{h.experience.support.lead}</span>
+              </div>
+              <ul className={styles.supportNames}>
+                {h.experience.support.names.map((name) => <li key={name}>{name}</li>)}
+              </ul>
             </div>
             <div className={`${styles.offers} ${styles.reveal}`}>
               {h.experience.offers.map((o) => (
@@ -299,12 +317,12 @@ export default function Home() {
 
         {/* Journey */}
         <section className={`${styles.section} ${styles.stone}`} id="journey">
-          <div className={styles.wrap}>
+          <div className={ui.wrap}>
             <div className={`${styles.sectionTop} ${styles.reveal}`}>
               <div>
-                <div className={styles.eyebrow}>{h.journey.eyebrow}</div>
-                <span className={styles.accent} />
-                <h2 className={styles.h2}>{t.timeline_title}</h2>
+                <div className={ui.eyebrow}>{h.journey.eyebrow}</div>
+                <span className={ui.accent} />
+                <h2 className={ui.h2}>{t.timeline_title}</h2>
               </div>
             </div>
             <ol className={`${styles.journeyGrid} ${styles.reveal}`}>
@@ -334,15 +352,15 @@ export default function Home() {
 
         {/* Contact */}
         <section className={styles.contact} id="contact">
-          <div className={`${styles.wrap} ${styles.contactGrid}`}>
+          <div className={`${ui.wrap} ${styles.contactGrid}`}>
             <div className={styles.reveal}>
-              <div className={styles.eyebrow}>{h.contact.eyebrow}</div>
-              <span className={styles.accent} />
+              <div className={ui.eyebrow}>{h.contact.eyebrow}</div>
+              <span className={ui.accent} />
               <h2>{h.contact.title[0]}<span>{h.contact.title[1]}</span></h2>
               <p className={styles.lead}>{h.contact.sub}</p>
               <div className={styles.contactList}>
-                <a href="mailto:contact@iametario.com"><span className={styles.kind}>{h.contact.email}</span><span>contact@iametario.com</span></a>
-                <a href="tel:+33641147758"><span className={styles.kind}>{h.contact.phone}</span><span>+33 6 41 14 77 58</span></a>
+                <a href={`mailto:${CONTACT.email}`}><span className={styles.kind}>{h.contact.email}</span><span>{CONTACT.email}</span></a>
+                <a href={CONTACT.phoneHref}><span className={styles.kind}>{h.contact.phone}</span><span>{CONTACT.phone}</span></a>
                 <a href={PRESSKIT} download><span className={styles.kind}>{h.contact.presskit}</span><span>{h.contact.presskit_cta}</span></a>
               </div>
               <div className={styles.socials}>
@@ -372,7 +390,7 @@ export default function Home() {
                       <label htmlFor="b-type">{t.booking.form_type}</label>
                       <select id="b-type" value={type} onChange={(e) => setType(e.target.value)} required>
                         <option value="" disabled></option>
-                        {typeOptions.map((o) => <option key={o} value={o}>{o}</option>)}
+                        {typeOptions.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
                       </select>
                     </div>
                     <div className={styles.field}>
@@ -384,7 +402,7 @@ export default function Home() {
                       <textarea id="b-msg" rows={4} value={message} onChange={(e) => setMessage(e.target.value)} required />
                     </div>
                     <div className={styles.formActions}>
-                      <button type="submit" className={`${styles.button} ${styles.solid}`} disabled={status === "sending"}>
+                      <button type="submit" className={`${ui.btn} ${ui.solid}`} disabled={status === "sending"}>
                         {status === "sending" ? t.booking.form_sending : t.booking.form_submit}
                       </button>
                       {status === "error" && <p className={styles.formNote} role="alert">{h.contact.form_error}</p>}
@@ -397,20 +415,7 @@ export default function Home() {
         </section>
       </main>
 
-      <footer className={styles.footer}>
-        <div className={styles.wrap}>
-          <a href="#top" className={`${styles.logo} ${styles.logoLight}`}>
-            <Image src={LOGO} alt="E-TARIO" width={1927} height={263} sizes="118px" />
-          </a>
-          <nav className={styles.footerLinks} aria-label="Footer">
-            <Link href="/services">{h.nav.services}</Link>
-            <Link href="/formations">{h.nav.pass}</Link>
-            <Link href="/shop">{h.nav.shop}</Link>
-            <Link href="/contact">{h.footer.contact_page}</Link>
-          </nav>
-          <span>{h.footer.tagline} · © E-TARIO</span>
-        </div>
-      </footer>
+      <SiteFooter />
     </div>
   );
 }

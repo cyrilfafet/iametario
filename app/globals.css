@@ -4,50 +4,89 @@ html {
   scroll-behavior: smooth;
 }
 
+/*
+ * Identité visuelle E-TARIO 2027 — source unique des couleurs et de la typo.
+ * Utilisée par les CSS Modules (var(--paper)…) et par Tailwind (bg-paper, text-ink…).
+ * Pour faire évoluer la direction artistique, c'est ici que ça se passe.
+ */
 :root {
-  --background: #F5EFE4;
-  --foreground: #1A1410;
+  --paper: #f4f3f1;
+  --stone: #e8e4de;
+  --ink: #171816;
+  --dark: #171817;
+  --muted: #6b6b66;
+  --line: #d5d3cf;
+  --orange: #d58e4c;
+  --orange-light: #edb572;
+  --orange-ink: #8f5829;
+  --nav-h: 74px;
+
+  --background: var(--paper);
+  --foreground: var(--ink);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
+  --font-sans: var(--font-jost);
   --font-mono: var(--font-geist-mono);
 
-  /* Accent cuivré/or — remplace le bleu partout */
-  --color-blue-50:  #FBF6EE;
-  --color-blue-100: #F3E8D4;
-  --color-blue-200: #E8D4B4;
-  --color-blue-300: #D9BB8E;
-  --color-blue-400: #C9A96E;
-  --color-blue-500: #B8936A;
-  --color-blue-600: #A07850;
-  --color-blue-700: #85603A;
-  --color-blue-800: #6B4C2C;
-  --color-blue-900: #503820;
+  /* Palette de marque (bg-paper, text-ink, border-line, text-orange…) */
+  --color-paper: #f4f3f1;
+  --color-stone: #e8e4de;
+  --color-ink: #171816;
+  --color-dark: #171817;
+  --color-line: #d5d3cf;
+  --color-orange: #d58e4c;
+  --color-orange-light: #edb572;
+  --color-orange-ink: #8f5829;
 
-  /* Zinc légèrement chaud */
-  --color-zinc-50:  #FAF8F5;
-  --color-zinc-100: #F2EDE5;
-  --color-zinc-200: #E4DDD1;
-  --color-zinc-300: #CFC6B8;
-  --color-zinc-400: #A89D8E;
-  --color-zinc-500: #857A6E;
-  --color-zinc-600: #655C52;
-  --color-zinc-700: #4A4239;
-  --color-zinc-800: #332D26;
-  --color-zinc-900: #1A1410;
+  /* Accent : l'ancien bleu devient l'orange de la marque (lisible sur fond clair) */
+  --color-blue-50:  #fbf4ea;
+  --color-blue-100: #f5e6d0;
+  --color-blue-200: #ecd0aa;
+  --color-blue-300: #e2b57c;
+  --color-blue-400: #c98a49;
+  --color-blue-500: #a8672a;
+  --color-blue-600: #8f5829;
+  --color-blue-700: #744620;
+  --color-blue-800: #5a3618;
+  --color-blue-900: #41270f;
+
+  /* Neutres chauds, alignés sur l'encre et le papier de la page d'accueil */
+  --color-zinc-50:  #f7f6f4;
+  --color-zinc-100: #efede9;
+  --color-zinc-200: #e2dfd9;
+  --color-zinc-300: #cfccc5;
+  --color-zinc-400: #86837c;
+  --color-zinc-500: #6b6b66;
+  --color-zinc-600: #54544f;
+  --color-zinc-700: #3d3d39;
+  --color-zinc-800: #292925;
+  --color-zinc-900: #171816;
+
+  /* Angles droits : même langage graphique que la page d'accueil */
+  --radius-md: 0;
+  --radius-lg: 0;
+  --radius-xl: 0;
+  --radius-2xl: 0;
+  --radius-3xl: 0;
+}
+
+@media (max-width: 650px) {
+  :root { --nav-h: 64px; }
 }
 
 body {
-  background-color: #ffffff;
-  color: #1A1410;
-  font-family: var(--font-geist-sans), sans-serif;
+  background-color: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-jost), "Avenir Next", "Century Gothic", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
 }
 
-nav a {
-  font-family: var(--font-syne), sans-serif;
+::selection {
+  background: var(--orange);
+  color: var(--ink);
 }
 
 @keyframes fadeIn {
@@ -69,4 +108,3 @@ nav a {
   from { opacity: 0; transform: translateY(6px); }
   to { opacity: 1; transform: translateY(0); }
 }
-

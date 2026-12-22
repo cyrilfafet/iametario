@@ -1,38 +1,15 @@
 "use client";
-import { useState } from "react";
-import Footer from "@/components/Footer";
+import Link from "next/link";
+import SiteHeader from "@/components/site/SiteHeader";
+import SiteFooter from "@/components/site/SiteFooter";
+import ui from "@/components/site/ui.module.css";
 
 export default function Formations() {
-  const [menuOpen, setMenuOpen] = useState(false);
-
   return (
-    <main className="min-h-screen bg-white text-zinc-900 flex flex-col">
-      <nav className="flex items-center justify-between px-8 py-6 sticky top-0 z-50 bg-zinc-50/80 backdrop-blur-md border-b border-zinc-100/60">
-        <a href="/"><img src="/Logo _V1_black.png" alt="E-Tario" className="h-4 md:h-6" /></a>
-        <div className="hidden md:flex gap-8 text-sm text-zinc-500">
-          <a href="/" className="hover:text-blue-500 transition-colors">ACCUEIL</a>
-          <a href="/services" className="hover:text-indigo-400 transition-colors">SERVICES</a>
-          <a href="/formations" className="font-medium" style={{ color: "#B8936A" }}>PASS IT ON</a>
-          <a href="/shop" className="hover:text-zinc-900 transition-colors">SHOP</a>
-          <a href="/contact" className="hover:text-zinc-600 transition-colors">CONTACT</a>
-        </div>
-        <button onClick={() => setMenuOpen(!menuOpen)} className="md:hidden flex flex-col gap-1.5">
-          <span className={`w-6 h-px bg-zinc-900 transition-all ${menuOpen ? "rotate-45 translate-y-2" : ""}`} />
-          <span className={`w-6 h-px bg-zinc-900 transition-all ${menuOpen ? "opacity-0" : ""}`} />
-          <span className={`w-6 h-px bg-zinc-900 transition-all ${menuOpen ? "-rotate-45 -translate-y-2" : ""}`} />
-        </button>
-      </nav>
-      {menuOpen && (
-        <div className="md:hidden flex flex-col items-center gap-6 py-8 border-b border-zinc-100 text-sm text-zinc-500">
-          <a href="/" onClick={() => setMenuOpen(false)} className="hover:text-blue-500 transition-colors">ACCUEIL</a>
-          <a href="/services" onClick={() => setMenuOpen(false)} className="hover:text-indigo-400 transition-colors">SERVICES</a>
-          <a href="/formations" onClick={() => setMenuOpen(false)} className="font-medium" style={{ color: "#B8936A" }}>PASS IT ON</a>
-          <a href="/shop" onClick={() => setMenuOpen(false)} className="hover:text-zinc-900 transition-colors">SHOP</a>
-          <a href="/contact" onClick={() => setMenuOpen(false)} className="hover:text-zinc-600 transition-colors">CONTACT</a>
-        </div>
-      )}
+    <main className="min-h-screen bg-paper text-ink flex flex-col">
+      <SiteHeader current="formations" />
 
-      <div className="flex-1 px-6 py-16 max-w-2xl mx-auto w-full">
+      <div className="flex-1 px-6 py-16 md:py-24 max-w-3xl mx-auto w-full">
 
         {/* En-tête */}
         <div className="mb-14 flex flex-col md:flex-row md:items-center gap-8">
@@ -40,12 +17,14 @@ export default function Formations() {
             <img
               src="/formations-portrait.jpg"
               alt="E-Tario"
-              className="w-full md:w-56 rounded-2xl object-cover object-top"
+              className="w-full md:w-56 object-cover object-top"
               style={{ aspectRatio: "3/4", maxHeight: 280 }}
             />
           </div>
           <div className="flex-1">
-            <p className="text-xs uppercase tracking-widest text-zinc-400 mb-5">Pass it on</p>
+            <div className={ui.eyebrow}>Transmission</div>
+            <span className={ui.accent} />
+            <h1 className={`${ui.h1} mb-6`}>Pass it on</h1>
             <p className="text-zinc-600 text-base leading-relaxed">
               Fort de plus de 1500 DJ sets d'expérience, j'ai compris qu'être DJ, c'est de la technique, de l'analyse,
               et de la psychologie. Après avoir accompagné plusieurs DJ qui vivent aujourd'hui de leur passion,
@@ -57,7 +36,7 @@ export default function Formations() {
         {/* Bloc 1 — Sessions collectives */}
         <div className="border border-zinc-200 rounded-2xl overflow-hidden mb-6">
           <div className="px-6 pt-6 pb-5 border-b border-zinc-100">
-            <p className="text-xs font-semibold tracking-widest uppercase mb-2" style={{ color: "#B8936A" }}>Sessions collectives</p>
+            <p className="text-xs font-semibold tracking-widest uppercase mb-2" style={{ color: "var(--orange-ink)" }}>Sessions collectives</p>
             <h2 className="text-xl font-bold text-zinc-900 mb-1">Mix &amp; Meet</h2>
             <p className="text-sm font-normal text-zinc-400 mb-3">Sessions gratuites d'initiation au mix DJ</p>
             <p className="text-zinc-500 text-sm leading-relaxed">
@@ -69,16 +48,16 @@ export default function Formations() {
           <div className="px-6 py-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex flex-col gap-1">
               <p className="text-xs text-zinc-500">Région Bourgogne-Franche-Comté</p>
-              <p className="text-xs text-zinc-400 mt-1">Dates annoncées sur <a href="https://instagram.com/iametario" target="_blank" rel="noopener noreferrer" className="text-zinc-500 hover:text-zinc-700 transition-colors">Instagram</a></p>
+              <p className="text-xs text-zinc-400 mt-1">Dates annoncées sur <a href="https://instagram.com/iametario" target="_blank" rel="noopener noreferrer" className="text-zinc-500 underline underline-offset-4 hover:text-orange-ink transition-colors">Instagram</a></p>
             </div>
-            <span className="text-2xl font-bold self-start sm:self-center" style={{ color: "#B8936A" }}>Gratuit</span>
+            <span className="text-2xl font-bold self-start sm:self-center" style={{ color: "var(--orange-ink)" }}>Gratuit</span>
           </div>
         </div>
 
         {/* Bloc 2 — Cours particuliers */}
         <div className="border border-zinc-200 rounded-2xl overflow-hidden mb-14">
           <div className="px-6 pt-6 pb-5 border-b border-zinc-100">
-            <p className="text-xs font-semibold tracking-widest uppercase mb-2" style={{ color: "#B8936A" }}>Cours particuliers</p>
+            <p className="text-xs font-semibold tracking-widest uppercase mb-2" style={{ color: "var(--orange-ink)" }}>Cours particuliers</p>
             <h2 className="text-xl font-bold text-zinc-900 mb-3">Suivi personnalisé</h2>
             <p className="text-zinc-500 text-sm leading-relaxed">
               Un accompagnement chez toi, à ton rythme. Technique, construction de set, sélection musicale —
@@ -99,28 +78,28 @@ export default function Formations() {
             <p className="text-sm text-zinc-600 leading-snug">
               Tu es un établissement et tu souhaites organiser une session chez toi ?
             </p>
-            <a
+            <Link
               href="/contact"
-              className="flex-shrink-0 text-center bg-zinc-900 text-white px-5 py-3 rounded-xl text-xs font-semibold tracking-widest uppercase hover:bg-zinc-700 transition-colors"
+              className={`${ui.btn} ${ui.solidDark} shrink-0`}
             >
               Proposer mon établissement
-            </a>
+            </Link>
           </div>
           <div className="border border-zinc-100 rounded-2xl px-6 py-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
             <p className="text-sm text-zinc-600 leading-snug">
               Tu es intéressé par des cours particuliers à domicile ?
             </p>
-            <a
+            <Link
               href="/contact"
-              className="flex-shrink-0 text-center bg-zinc-900 text-white px-5 py-3 rounded-xl text-xs font-semibold tracking-widest uppercase hover:bg-zinc-700 transition-colors"
+              className={`${ui.btn} ${ui.solidDark} shrink-0`}
             >
               Réserver un cours
-            </a>
+            </Link>
           </div>
         </div>
 
       </div>
-      <Footer />
+      <SiteFooter />
     </main>
   );
 }

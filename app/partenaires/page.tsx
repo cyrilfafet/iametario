@@ -1,6 +1,7 @@
 "use client";
 import { useState } from "react";
-import Footer from "@/components/Footer";
+import SiteHeader from "@/components/site/SiteHeader";
+import SiteFooter from "@/components/site/SiteFooter";
 
 const sections = [
   {
@@ -22,34 +23,10 @@ const sections = [
 ];
 
 export default function Partenaires() {
-  const [menuOpen, setMenuOpen] = useState(false);
 
   return (
-    <main className="min-h-screen bg-white text-zinc-900 flex flex-col">
-      <nav className="flex items-center justify-between px-8 py-6 sticky top-0 z-50 bg-zinc-50/80 backdrop-blur-md border-b border-zinc-100/60">
-        <a href="/"><img src="/Logo _V1_black.png" alt="E-Tario" className="h-4 md:h-6" /></a>
-        <div className="hidden md:flex gap-8 text-sm text-zinc-500">
-          <a href="/" className="hover:text-zinc-900 transition-colors">ACCUEIL</a>
-          <a href="/services" className="hover:text-zinc-900 transition-colors">SERVICES</a>
-          <a href="/formations" className="hover:text-zinc-900 transition-colors">PASS IT ON</a>
-          <a href="/shop" className="hover:text-zinc-900 transition-colors">SHOP</a>
-          <a href="/contact" className="hover:text-zinc-900 transition-colors">CONTACT</a>
-        </div>
-        <button onClick={() => setMenuOpen(!menuOpen)} className="md:hidden flex flex-col gap-1.5">
-          <span className={`w-6 h-px bg-zinc-900 transition-all ${menuOpen ? "rotate-45 translate-y-2" : ""}`} />
-          <span className={`w-6 h-px bg-zinc-900 transition-all ${menuOpen ? "opacity-0" : ""}`} />
-          <span className={`w-6 h-px bg-zinc-900 transition-all ${menuOpen ? "-rotate-45 -translate-y-2" : ""}`} />
-        </button>
-      </nav>
-      {menuOpen && (
-        <div className="md:hidden flex flex-col items-center gap-6 py-8 border-b border-zinc-100 text-sm text-zinc-500">
-          <a href="/" onClick={() => setMenuOpen(false)} className="hover:text-zinc-900 transition-colors">ACCUEIL</a>
-          <a href="/services" onClick={() => setMenuOpen(false)} className="hover:text-zinc-900 transition-colors">SERVICES</a>
-          <a href="/formations" onClick={() => setMenuOpen(false)} className="hover:text-zinc-900 transition-colors">PASS IT ON</a>
-          <a href="/shop" onClick={() => setMenuOpen(false)} className="hover:text-zinc-900 transition-colors">SHOP</a>
-          <a href="/contact" onClick={() => setMenuOpen(false)} className="hover:text-zinc-900 transition-colors">CONTACT</a>
-        </div>
-      )}
+    <main className="min-h-screen bg-paper text-ink flex flex-col">
+      <SiteHeader />
 
       <div className="flex-1 px-6 py-16 max-w-2xl mx-auto w-full">
 
@@ -104,7 +81,7 @@ export default function Partenaires() {
         </div>
 
       </div>
-      <Footer />
+      <SiteFooter />
     </main>
   );
 }
