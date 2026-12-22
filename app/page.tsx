@@ -301,14 +301,15 @@ export default function Home() {
                 </div>
               ))}
             </div>
-            <div className={`${styles.support} ${styles.reveal}`}>
-              <div>
-                <span className={styles.label}>{h.experience.support.label}</span>
-                <span className={styles.supportLead}>{h.experience.support.lead}</span>
-              </div>
-              <ul className={styles.supportNames}>
-                {h.experience.support.names.map((name) => <li key={name}>{name}</li>)}
-              </ul>
+            <div className={`${styles.lists} ${styles.reveal}`}>
+              {h.experience.lists.map((l) => (
+                <div key={l.label}>
+                  <span className={styles.label}>{l.label}</span>
+                  <ul className={styles.listNames}>
+                    {l.items.map((name) => <li key={name}>{name}</li>)}
+                  </ul>
+                </div>
+              ))}
             </div>
             <div className={`${styles.offers} ${styles.reveal}`}>
               {h.experience.offers.map((o) => (

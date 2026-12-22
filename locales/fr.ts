@@ -145,11 +145,13 @@ export const fr = {
       title: "Experience matters.",
       download: "Télécharger le press kit",
       highlights: [
-        { label: "Expérience live", value: "1 500+", meta: "Sets joués depuis 2014" },
-        { label: "Résidences", value: "Club Med", meta: "Artist · Caraïbes & montagne" },
-        { label: "Audience digitale", value: "+500K", meta: "Vues sur les réseaux sociaux" },
+        { label: "Expérience live", value: "1 500+", meta: "Sets DJ depuis 2014" },
+        { label: "Résidences", value: "Club Med", meta: "Artist · Caraïbes & Alpes" },
       ],
-      support: { label: "Premières parties", lead: "A ouvert pour", names: ["INNA", "Willy William", "Djibril Cissé"] },
+      lists: [
+        { label: "Premières parties sélectionnées", items: ["INNA", "Willy William", "Djibril Cissé"] },
+        { label: "Expériences sélectionnées", items: ["Ibiza", "Bal'tazar", "Festivals"] },
+      ],
       offers: [
         { title: "Sunset & lieux d'exception", text: "Des grooves élégants pour rooftops, beach clubs, hôtels et lieux en plein air." },
         { title: "Clubs & festivals", text: "Des sets dynamiques ancrés dans la House, l'Electro et la French Touch." },

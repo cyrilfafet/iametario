@@ -314,37 +314,20 @@
 .photoImg { object-position: center 49%; }
 
 /* Experience */
-.highlightGrid { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); margin-top: 20px; }
+.highlightGrid { display: grid; grid-template-columns: repeat(2, 1fr); border-top: 1px solid var(--line); margin-top: 20px; }
 .highlight { padding: 26px 22px 28px; border-right: 1px solid var(--line); }
 .highlight:first-child { padding-left: 0; }
 .highlight:last-child { border-right: 0; }
 .label { display: block; font-size: .7rem; font-weight: 500; letter-spacing: .16em; text-transform: uppercase; color: #965c28; }
-.highlight strong { display: block; margin: 14px 0 8px; font-size: clamp(1.6rem, 3vw, 2.9rem); font-weight: 500; line-height: 1.1; letter-spacing: -.05em; }
+.highlight strong { display: block; margin: 14px 0 8px; font-size: clamp(2rem, 4.2vw, 4.6rem); font-weight: 500; line-height: 1.1; letter-spacing: -.05em; }
 .meta { display: block; font-size: .9rem; line-height: 1.45; color: var(--muted); }
 
-/* Premières parties : les noms au premier plan */
-.support {
-  display: grid;
-  grid-template-columns: minmax(180px, 280px) 1fr;
-  align-items: center;
-  gap: 24px 40px;
-  padding: 34px 0 38px;
-  border-top: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
-}
-.supportLead { display: block; margin-top: 8px; font-size: 1rem; color: var(--muted); }
-.supportNames {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 4px 22px;
-  font-size: clamp(2rem, 4.4vw, 4.4rem);
-  font-weight: 500;
-  line-height: 1.12;
-  letter-spacing: -.045em;
-}
-.supportNames li { display: flex; align-items: center; gap: 22px; }
-.supportNames li + li::before { content: ""; flex-shrink: 0; width: 9px; height: 9px; border-radius: 50%; background: var(--orange); }
+/* Premières parties & expériences : deux listes sobres sous les chiffres clés */
+.lists { display: grid; grid-template-columns: repeat(2, 1fr); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.lists > div { padding: 28px 22px 32px; }
+.lists > div:first-child { padding-left: 0; border-right: 1px solid var(--line); }
+.listNames { display: flex; flex-wrap: wrap; gap: 4px 0; margin-top: 14px; font-size: clamp(1.25rem, 2.2vw, 2.1rem); font-weight: 500; line-height: 1.25; letter-spacing: -.03em; }
+.listNames li + li::before { content: "·"; margin: 0 .55em; color: var(--orange-ink); }
 
 .offers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; margin-top: 46px; }
 .offers h3 { margin-bottom: 8px; font-size: 1.35rem; font-weight: 500; letter-spacing: -.015em; }
@@ -424,7 +407,6 @@
   .small { min-height: 220px; }
   .introGrid { gap: 5vw; }
   .photo { height: 560px; }
-  .support { grid-template-columns: 1fr; }
   .contactGrid { grid-template-columns: 1fr; gap: 56px; }
   .offers { gap: 28px; }
 }
@@ -466,9 +448,9 @@
   .highlightGrid { grid-template-columns: 1fr; }
   .highlight { padding: 22px 0; border-right: 0; border-bottom: 1px solid var(--line); }
   .highlight:last-child { border-bottom: 0; }
-  .support { padding: 28px 0 32px; }
-  .supportNames { gap: 2px 16px; }
-  .supportNames li { gap: 16px; }
+  .lists { grid-template-columns: 1fr; }
+  .lists > div, .lists > div:first-child { padding: 22px 0 24px; border-right: 0; }
+  .lists > div + div { border-top: 1px solid var(--line); }
   .offers { grid-template-columns: 1fr; margin-top: 32px; }
   .journeyGrid { grid-template-columns: 1fr; gap: 34px; }
   .formWrap { padding: 28px 22px 26px; }

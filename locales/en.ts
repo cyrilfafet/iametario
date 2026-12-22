@@ -147,11 +147,13 @@ export const en: Translations = {
       title: "Experience matters.",
       download: "Download press kit",
       highlights: [
-        { label: "Live experience", value: "1,500+", meta: "Sets performed since 2014" },
-        { label: "Residencies", value: "Club Med", meta: "Artist · Caribbean & mountains" },
-        { label: "Digital reach", value: "+500K", meta: "Views across social media" },
+        { label: "Live experience", value: "1,500+", meta: "DJ sets since 2014" },
+        { label: "Residencies", value: "Club Med", meta: "Artist · Caribbean & Alps" },
       ],
-      support: { label: "Support acts", lead: "Has opened for", names: ["INNA", "Willy William", "Djibril Cissé"] },
+      lists: [
+        { label: "Selected support acts", items: ["INNA", "Willy William", "Djibril Cissé"] },
+        { label: "Selected experiences", items: ["Ibiza", "Bal'tazar", "Festivals"] },
+      ],
       offers: [
         { title: "Sunset & exceptional venues", text: "Elegant grooves for rooftops, beach clubs, hotels and open-air settings." },
         { title: "Clubs & festivals", text: "Dynamic sets rooted in House, Electro and French Touch." },
