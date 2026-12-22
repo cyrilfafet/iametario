@@ -48,7 +48,7 @@ export default function Formations() {
           <div className="px-6 py-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex flex-col gap-1">
               <p className="text-xs text-zinc-500">Région Bourgogne-Franche-Comté</p>
-              <p className="text-xs text-zinc-400 mt-1">Dates annoncées sur <a href="https://instagram.com/iametario" target="_blank" rel="noopener noreferrer" className="text-zinc-500 underline underline-offset-4 hover:text-orange-ink transition-colors">Instagram</a></p>
+              <p className="text-xs text-zinc-400 mt-1">Dates annoncées sur <a href="https://www.instagram.com/etario_music/" target="_blank" rel="noopener noreferrer" className="text-zinc-500 underline underline-offset-4 hover:text-orange-ink transition-colors">Instagram</a></p>
             </div>
             <span className="text-2xl font-bold self-start sm:self-center" style={{ color: "var(--orange-ink)" }}>Gratuit</span>
           </div>
