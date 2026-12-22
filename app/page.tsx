@@ -116,27 +116,31 @@ export default function Home() {
       <main id="main">
         {/* Hero */}
         <section id="top" className={styles.hero}>
+          <div className={styles.heroCopy}>
+            <div className={styles.heroMain}>
+              <div className={`${styles.heroLogo} ${styles.rise} ${styles.d1}`}>
+                <Image src={LOGO} alt="E-TARIO" width={1927} height={263} sizes="300px" />
+              </div>
+              <h1 className={`${styles.heroTitle} ${styles.rise} ${styles.d2}`}>
+                {h.hero.line1}
+                <span>{h.hero.line2}</span>
+              </h1>
+              <p className={`${styles.heroSub} ${styles.rise} ${styles.d3}`}>{h.hero.sub}</p>
+              <div className={`${styles.heroActions} ${styles.rise} ${styles.d4}`}>
+                <a className={`${ui.btn} ${ui.solidDark}`} href="#media">{h.hero.cta_music}</a>
+                <a className={ui.btn} href="#contact">{h.hero.cta_booking}</a>
+              </div>
+            </div>
+            <div className={styles.heroMeta}>
+              <span>{h.hero.base}</span>
+              <a className={styles.heroPress} href={PRESSKIT} download>
+                {h.hero.presskit} <span aria-hidden="true">↓</span>
+              </a>
+            </div>
+          </div>
           <div className={styles.heroPhoto}>
-            <Image src="/epk/sunset-portrait.jpg" alt={h.hero.alt} fill preload sizes="(max-width: 650px) 100vw, 70vw" className={`${styles.cover} ${styles.heroImg}`} />
+            <Image src="/epk/sunset-portrait-hd.jpg" alt={h.hero.alt} fill preload sizes="(max-width: 760px) 100vw, 45vw" className={`${styles.cover} ${styles.heroImg}`} />
           </div>
-          <div className={`${ui.wrap} ${styles.heroInner}`}>
-            <div className={`${styles.heroLogo} ${styles.rise} ${styles.d1}`}>
-              <Image src={LOGO} alt="E-TARIO" width={1927} height={263} sizes="390px" />
-            </div>
-            <h1 className={`${styles.heroTitle} ${styles.rise} ${styles.d2}`}>
-              {h.hero.line1}
-              <span>{h.hero.line2}</span>
-            </h1>
-            <p className={`${styles.heroSub} ${styles.rise} ${styles.d3}`}>{h.hero.sub}</p>
-            <div className={`${styles.heroActions} ${styles.rise} ${styles.d4}`}>
-              <a className={`${ui.btn} ${ui.solid}`} href="#media">{h.hero.cta_music}</a>
-              <a className={ui.btn} href="#contact">{h.hero.cta_booking}</a>
-            </div>
-          </div>
-          <div className={styles.heroBase}>{h.hero.base}</div>
-          <a className={styles.heroPress} href={PRESSKIT} download>
-            {h.hero.presskit} <span aria-hidden="true">↓</span>
-          </a>
         </section>
 
         <ul className={styles.strip} aria-label="Genres">
