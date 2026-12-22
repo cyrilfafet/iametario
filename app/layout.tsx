@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono, Syne, Cormorant_Garamond } from "next/font/google";
+import { Geist, Geist_Mono, Syne, Cormorant_Garamond, Jost } from "next/font/google";
 import { I18nProvider } from "@/lib/i18n";
 import Script from "next/script";
 import "./globals.css";
@@ -27,18 +27,24 @@ const cormorant = Cormorant_Garamond({
   style: ["normal", "italic"],
 });
 
+const jost = Jost({
+  variable: "--font-jost",
+  subsets: ["latin"],
+  display: "swap",
+});
+
 export const metadata = {
-  title: "E-TARIO",
-  description: "DJ professionnel depuis 2014. 1500+ sets en clubs, festivals et événements. Résident au Baltazar Dijon. Disponible pour booking.",
+  title: "E-TARIO — DJ & Producer · House, Electro, French Touch",
+  description: "French DJ & producer. House, Electro and French Touch, with an open-format repertoire. 1,500+ shows since 2014. Sunset to late nights. Based in France, available worldwide.",
   openGraph: {
-    title: "E-TARIO",
-    description: "DJ professionnel depuis 2014. 1500+ sets en clubs, festivals et événements. Résident au Baltazar Dijon. Disponible pour booking.",
+    title: "E-TARIO — DJ & Producer",
+    description: "French DJ & producer. House, Electro and French Touch. Sunset to late nights. Based in France, available worldwide.",
     url: "https://www.iametario.com",
     images: [
       {
-        url: "/Logo _V1_black",
-        width: 1200,
-        height: 630,
+        url: "/epk/sunset-portrait.jpg",
+        width: 813,
+        height: 812,
       },
     ],
   },
@@ -52,7 +58,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} ${syne.variable} ${cormorant.variable} h-full antialiased [overflow-x:clip]`}
+      className={`${geistSans.variable} ${geistMono.variable} ${syne.variable} ${cormorant.variable} ${jost.variable} h-full antialiased [overflow-x:clip]`}
     >
       <body className="min-h-full flex flex-col">
         <I18nProvider>{children}</I18nProvider>

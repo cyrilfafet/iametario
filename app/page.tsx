@@ -1,607 +1,416 @@
 "use client";
-import { useState, useEffect, useRef } from "react";
+import Image from "next/image";
+import Link from "next/link";
+import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "@/lib/i18n";
-import Footer from "@/components/Footer";
+import styles from "./home.module.css";
 
+const LOGO = "/Logo _V1_black.png";
+const PRESSKIT = "/epk/etario-presskit-2027.pdf";
 
-function SoundCloudCard({ src, active }: { src: string; active: boolean }) {
-  const ref = useRef<HTMLIFrameElement>(null);
-  useEffect(() => {
-    if (!active && ref.current?.contentWindow) {
-      ref.current.contentWindow.postMessage(JSON.stringify({ method: "pause" }), "*");
-    }
-  }, [active]);
-  return (
-    <iframe ref={ref} width="100%" height="150" scrolling="no" frameBorder="no" allow="autoplay" src={src} />
-  );
-}
+const SC_PARAMS = "&color=%23d58e4c&auto_play=true&hide_related=false&show_comments=false&show_user=false&show_reposts=false&show_teaser=false&visual=false";
+const sc = (id: string) => `https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/soundcloud%253Atracks%253A${id}${SC_PARAMS}`;
 
-function FullscreenIcon() {
-  return (
-    <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <path d="M1 5V1H5M9 1H13V5M13 9V13H9M5 13H1V9" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
-    </svg>
-  );
-}
+type Kind = "audio" | "video" | "interview" | "social";
+type More = { id: string; kind: Kind; title: string; meta: string } & (
+  | { type: "sc"; src: string }
+  | { type: "yt"; videoId: string }
+  | { type: "mp4"; src: string }
+  | { type: "link"; href: string }
+);
 
-function VideoCard({ src, active, objectPosition = "center" }: { src: string; active: boolean; objectPosition?: string }) {
-  const ref = useRef<HTMLVideoElement>(null);
-  const [paused, setPaused] = useState(false);
+const MORE: More[] = [
+  { id: "afro", kind: "audio", title: "Afro House Selection by E-Tario", meta: "2024", type: "sc", src: sc("2162991717") },
+  { id: "edm", kind: "audio", title: "EDM Club Selection by E-Tario", meta: "2025", type: "sc", src: sc("2273673995") },
+  { id: "peggy", kind: "video", title: "Peggy Gou – Nanana (E-Tario Remix)", meta: "2025", type: "yt", videoId: "9x81NCHbXhU" },
+  { id: "almanach", kind: "video", title: "E-Tario @ Almanach Festival", meta: "Live", type: "mp4", src: "https://pub-23c7de8a0b4249ae88f17836c36cce74.r2.dev/videos/extrait-pjanoo-linkin.mp4" },
+  { id: "funradio", kind: "interview", title: "E-Tario @ Fun Radio Bourgogne", meta: "2026", type: "mp4", src: "https://pub-23c7de8a0b4249ae88f17836c36cce74.r2.dev/videos/interview-fun-radio-part1.mp4" },
+  { id: "insta", kind: "social", title: "E-Tario en live", meta: "2025", type: "link", href: "https://www.instagram.com/p/DN-wEyjjGH6/" },
+];
 
-  useEffect(() => {
-    if (ref.current) ref.current.muted = !active;
-  }, [active]);
+const SOCIALS = [
+  { name: "Instagram", href: "https://www.instagram.com/etario_music/" },
+  { name: "TikTok", href: "https://www.tiktok.com/@etario_music" },
+  { name: "SoundCloud", href: "https://soundcloud.com/iametario" },
+  { name: "YouTube", href: "https://www.youtube.com/@E-TARIO" },
+  { name: "Spotify", href: "https://open.spotify.com/intl-fr/artist/5PRHGYHjRAJsxSiHWuBUVp?si=QOFkWIr5Q12Fn2TDoBzlKg" },
+];
 
-  const toggle = (e: React.MouseEvent) => {
-    e.stopPropagation();
-    const v = ref.current;
-    if (!v) return;
-    if (v.paused) { v.play(); setPaused(false); }
-    else { v.pause(); setPaused(true); }
-  };
+type TLItem = { period: string; title: string; description: string; bullets: string[] };
 
-  const fullscreen = (e: React.MouseEvent) => {
-    e.stopPropagation();
-    const video = ref.current;
-    if (!video) return;
-    // iOS Safari uses webkitEnterFullscreen on the video element
-    if ((video as HTMLVideoElement & { webkitEnterFullscreen?: () => void }).webkitEnterFullscreen) {
-      (video as HTMLVideoElement & { webkitEnterFullscreen: () => void }).webkitEnterFullscreen();
-    } else if (video.requestFullscreen) {
-      video.requestFullscreen();
-    }
-  };
-
-  return (
-    <div className="relative" style={{ height: 150, overflow: "hidden", cursor: "pointer" }} onClick={toggle}>
-      <video ref={ref} autoPlay loop muted playsInline style={{ position: "absolute", top: "50%", left: "50%", transform: "translate(-50%, -50%)", minWidth: "100%", minHeight: "100%", width: "auto", height: "auto" }}>
-        <source src={src} type="video/mp4" />
-      </video>
-      <div className={`absolute inset-0 flex items-center justify-center transition-opacity duration-200 ${paused ? "opacity-100" : "opacity-0 pointer-events-none"}`}
-        style={{ background: "rgba(0,0,0,0.25)" }}>
-        <div className="w-10 h-10 rounded-full bg-zinc-50/90 flex items-center justify-center shadow">
-          <span className="w-0 h-0 border-t-[6px] border-b-[6px] border-l-[11px] border-transparent border-l-zinc-800 ml-1" />
-        </div>
-      </div>
-      <button onClick={fullscreen} className="absolute bottom-2 right-2 w-7 h-7 rounded-md bg-black/40 hover:bg-black/60 flex items-center justify-center text-white transition-colors pointer-events-auto">
-        <FullscreenIcon />
-      </button>
-    </div>
-  );
-}
-
-function YouTubeCard({ videoId, active }: { videoId: string; active: boolean }) {
-  const ref = useRef<HTMLIFrameElement>(null);
-  useEffect(() => {
-    const iframe = ref.current;
-    if (!iframe?.contentWindow) return;
-    const func = active ? "unMute" : "mute";
-    iframe.contentWindow.postMessage(JSON.stringify({ event: "command", func, args: [] }), "*");
-  }, [active]);
-
-  return (
-    <div className="relative" style={{ height: 150 }}>
+function Embed({ item }: { item: Exclude<More, { type: "link" }> }) {
+  if (item.type === "sc") {
+    return <iframe className={styles.embedAudio} src={item.src} title={item.title} allow="autoplay" loading="lazy" />;
+  }
+  if (item.type === "yt") {
+    return (
       <iframe
-        ref={ref}
-        width="100%" height="150"
-        src={`https://www.youtube.com/embed/${videoId}?autoplay=1&mute=1&loop=1&playlist=${videoId}&enablejsapi=1`}
+        className={styles.embedVideo}
+        src={`https://www.youtube-nocookie.com/embed/${item.videoId}?autoplay=1&rel=0`}
+        title={item.title}
         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
         allowFullScreen
-        style={{ display: "block" }}
       />
-    </div>
-  );
+    );
+  }
+  return <video src={item.src} controls autoPlay playsInline preload="metadata" aria-label={item.title} />;
 }
 
-function InstagramCard({ shortcode }: { shortcode: string }) {
-  return (
-    <div style={{ height: 150, overflow: "hidden" }}>
-      <iframe
-        src={`https://www.instagram.com/p/${shortcode}/embed/captioned/`}
-        width="100%"
-        height="400"
-        frameBorder="0"
-        scrolling="no"
-        allowTransparency
-        style={{ display: "block", marginTop: -60, border: "none", pointerEvents: "auto" }}
-      />
-    </div>
-  );
-}
-
-export default function Artist() {
+export default function Home() {
   const { t, lang, setLang } = useTranslation();
+  const h = t.home;
+  const root = useRef<HTMLDivElement>(null);
   const [menuOpen, setMenuOpen] = useState(false);
-  const [tlIndex, setTlIndex] = useState(0);
-  const [tlHover, setTlHover] = useState<number | null>(null);
-  const [mediaIndex, setMediaIndex] = useState(0);
-  const [vw, setVw] = useState(375);
-  const touchStartX = useRef(0);
+  const [openMore, setOpenMore] = useState<string | null>(null);
+
+  const [nom, setNom] = useState("");
+  const [email, setEmail] = useState("");
+  const [type, setType] = useState("");
+  const [date, setDate] = useState("");
+  const [message, setMessage] = useState("");
+  const [status, setStatus] = useState<"idle" | "sending" | "ok" | "error">("idle");
+
   useEffect(() => {
-    const update = () => setVw(window.innerWidth);
-    update();
-    window.addEventListener("resize", update);
-    return () => window.removeEventListener("resize", update);
+    document.documentElement.lang = lang;
+  }, [lang]);
+
+  useEffect(() => {
+    const els = root.current?.querySelectorAll<HTMLElement>(`.${styles.reveal}`);
+    if (!els?.length) return;
+    if (!("IntersectionObserver" in window) || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    root.current?.classList.add(styles.ready);
+    const io = new IntersectionObserver(
+      (entries) => entries.forEach((e) => {
+        if (e.isIntersecting) { e.target.classList.add(styles.in); io.unobserve(e.target); }
+      }),
+      { threshold: 0.08, rootMargin: "0px 0px -6% 0px" },
+    );
+    els.forEach((el) => io.observe(el));
+    return () => io.disconnect();
   }, []);
-  const [bookingNom, setBookingNom] = useState("");
-  const [bookingEmail, setBookingEmail] = useState("");
-  const [bookingDate, setBookingDate] = useState("");
-  const [bookingMessage, setBookingMessage] = useState("");
-  const [bookingLoading, setBookingLoading] = useState(false);
-  const [bookingSubmitted, setBookingSubmitted] = useState(false);
 
+  const closeMenu = () => setMenuOpen(false);
 
-
-  const handleBooking = async (e: React.FormEvent) => {
+  const submit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setBookingLoading(true);
-    await fetch("/api/booking", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ nom: bookingNom, email: bookingEmail, date: bookingDate, message: bookingMessage }),
-    });
-    setBookingSubmitted(true);
-    setBookingLoading(false);
+    setStatus("sending");
+    try {
+      const res = await fetch("/api/booking", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ nom, email, type, date, message }),
+      });
+      setStatus(res.ok ? "ok" : "error");
+    } catch {
+      setStatus("error");
+    }
   };
 
-
-  const LangToggle = () => (
-    <div className="flex items-center gap-2">
-      <button onClick={() => setLang("fr")} className={`text-lg transition-opacity ${lang === "fr" ? "opacity-100" : "opacity-30 hover:opacity-60"}`}>🇫🇷</button>
-      <button onClick={() => setLang("en")} className={`text-lg transition-opacity ${lang === "en" ? "opacity-100" : "opacity-30 hover:opacity-60"}`}>🇬🇧</button>
-    </div>
-  );
+  const timeline = t.timeline as TLItem[];
+  const typeOptions = [t.booking.form_type_club, t.booking.form_type_festival, t.booking.form_type_private, t.booking.form_type_other];
 
   return (
-    <main className="min-h-screen text-zinc-900 flex flex-col [overflow-x:clip]">
+    <div ref={root} className={styles.page}>
+      <a href="#main" className={styles.skip}>{h.skip}</a>
 
       {/* Navigation */}
-      <nav className="flex items-center justify-between px-8 py-6 sticky top-0 z-50 bg-zinc-50/80 backdrop-blur-md border-b border-zinc-100/60">
-        <div className="flex items-center gap-3">
-          <a href="/"><img src="/Logo _V1_black.png" alt="E-Tario" className="h-4 md:h-6" /></a>
-          <LangToggle />
-        </div>
-        <div className="hidden md:flex items-center gap-8 text-sm text-zinc-500">
-          <a href="/" className="font-medium text-zinc-900">{t.nav.perform}</a>
-          <a href="/services" className="hover:text-zinc-900 transition-colors">{t.nav.create}</a>
-          <a href="/formations" className="hover:text-zinc-900 transition-colors">{t.nav.teach}</a>
-          <a href="/shop" className="hover:text-zinc-900 transition-colors">{t.nav.shop}</a>
-          <a href="/contact" className="hover:text-zinc-600 transition-colors">{t.nav.contact}</a>
-        </div>
-        <button onClick={() => setMenuOpen(!menuOpen)} className="md:hidden flex flex-col gap-1.5">
-          <span className={`w-6 h-px bg-zinc-900 transition-all ${menuOpen ? "rotate-45 translate-y-2" : ""}`} />
-          <span className={`w-6 h-px bg-zinc-900 transition-all ${menuOpen ? "opacity-0" : ""}`} />
-          <span className={`w-6 h-px bg-zinc-900 transition-all ${menuOpen ? "-rotate-45 -translate-y-2" : ""}`} />
-        </button>
-      </nav>
-      {menuOpen && (
-        <div className="md:hidden flex flex-col items-center gap-6 py-8 border-b border-zinc-100 text-sm text-zinc-500">
-          <a href="/" onClick={() => setMenuOpen(false)} className="text-blue-500">{t.nav.perform}</a>
-          <a href="/services" onClick={() => setMenuOpen(false)} className="hover:text-indigo-400 transition-colors">{t.nav.create}</a>
-          <a href="/formations" onClick={() => setMenuOpen(false)} className="hover:text-violet-400 transition-colors">{t.nav.teach}</a>
-          <a href="/shop" onClick={() => setMenuOpen(false)} className="hover:text-zinc-900 transition-colors">{t.nav.shop}</a>
-          <a href="/contact" onClick={() => setMenuOpen(false)} className="hover:text-zinc-600 transition-colors">{t.nav.contact}</a>
-          <LangToggle />
-        </div>
-      )}
-
-      {/* Hero */}
-      <section className="flex flex-col items-center justify-center flex-1 px-8 py-16 text-center relative" style={{
-        backgroundImage: [
-          "radial-gradient(ellipse 90% 80% at 10% 15%, rgba(184,147,106,0.10) 0%, transparent 65%)",
-          "radial-gradient(ellipse 80% 90% at 90% 80%, rgba(201,169,110,0.08) 0%, transparent 65%)",
-          "radial-gradient(ellipse 100% 70% at 50% 110%, rgba(224,213,197,0.25) 0%, transparent 55%)",
-          "linear-gradient(to bottom, rgba(245,239,228,0) 0%, rgba(245,239,228,0) 65%, rgba(245,239,228,1) 100%)",
-          "url(/Golden%20Sunset%20Boardwalk%20Seascape.png)",
-        ].join(", "),
-        backgroundSize: "100% 100%, 100% 100%, 100% 100%, cover, cover",
-        backgroundPosition: "0 0, 0 0, 0 0, center 70%, center 70%",
-        backgroundAttachment: "scroll, scroll, scroll, fixed, fixed",
-        backgroundRepeat: "no-repeat",
-        backgroundColor: "#F5EFE4",
-      }}>
-
-        {/* Images gauche */}
-        <div className="hidden md:flex absolute left-0 top-[8vh] h-[55vh] items-center pointer-events-none">
-          <img src="/clubmed.png" className="w-107 grayscale opacity-80 -mt-30 -ml-20" />
-          <img src="/color_dole.png" className="w-80 grayscale opacity-80 -mt-10 -ml-74" />
-          <div
-            className="w-80 h-80 -mt-10 -ml-19 flex-shrink-0"
-            style={{
-              WebkitMaskImage: "url('/baltazar.png')",
-              maskImage: "url('/baltazar.png')",
-              WebkitMaskSize: "100% 100%",
-              maskSize: "100% 100%",
-              WebkitMaskRepeat: "no-repeat",
-              maskRepeat: "no-repeat",
-              filter: "grayscale(1)",
-              opacity: 0.8,
-            }}
-          >
-            <video
-              src="/baltazar-video.mp4"
-              autoPlay
-              loop
-              muted
-              playsInline
-              className="w-full h-full object-cover"
-            />
-          </div>
-        </div>
-
-        {/* Images droite */}
-        <div className="hidden md:flex absolute right-0 top-[8vh] h-[55vh] items-center pointer-events-none">
-          <div
-            className="w-88 h-88 -mt-25 -mr-18 flex-shrink-0"
-            style={{
-              WebkitMaskImage: "url('/montagne.png')",
-              maskImage: "url('/montagne.png')",
-              WebkitMaskSize: "100% 100%",
-              maskSize: "100% 100%",
-              WebkitMaskRepeat: "no-repeat",
-              maskRepeat: "no-repeat",
-              filter: "grayscale(1)",
-              opacity: 0.8,
-            }}
-          >
-            <video
-              src="/montagne-video.mp4"
-              autoPlay
-              loop
-              muted
-              playsInline
-              className="w-full h-full object-cover"
-            />
-          </div>
-          <img src="/soireeibiza1.png" className="w-80 grayscale opacity-80 -mt-30 -mr-0" />
-        </div>
-
-        {/* Photo + Logo */}
-        <div className="flex flex-col items-center">
-          <img src="/mainphotov3.png" alt="E-Tario" className="w-36 md:w-130 -mt-10 md:-mt-20" />
-          <img src="/Logo _V1_black.png" alt="E-Tario" className="w-56 md:w-95 -mt-16 md:-mt-30" />
-          <p style={{ fontSize: 11, fontWeight: 600, letterSpacing: ".25em", color: "#7A6E5F", marginTop: 10, textTransform: "uppercase" }}>
-            Phlegmatic DJ &amp; Producer
-          </p>
-        </div>
-
-        {/* Réseaux + Booking */}
-        <div className="flex flex-col items-center gap-4 mt-6 md:flex-row md:gap-8 md:mt-8" style={{ background: "rgba(245,239,228,0.80)", backdropFilter: "blur(6px)", WebkitBackdropFilter: "blur(6px)", borderRadius: 999, padding: "12px 24px" }}>
-          <div className="flex gap-6 items-center flex-wrap justify-center">
-            <a href="https://www.instagram.com/etario_music" target="_blank" className="text-zinc-800 hover:text-zinc-900 transition-colors">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
-            </a>
-            <a href="https://soundcloud.com/iametario" target="_blank" className="opacity-80 hover:opacity-100 transition-opacity">
-              <img src="/soundcloudlogo.png" alt="Soundcloud" className="h-10 brightness-0" />
-            </a>
-            <a href="https://open.spotify.com/intl-fr/artist/5PRHGYHjRAJsxSiHWuBUVp?si=QOFkWIr5Q12Fn2TDoBzlKg" target="_blank" className="text-zinc-800 hover:text-zinc-900 transition-colors">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg>
-            </a>
-            <a href="https://youtube.com/@e-tario" target="_blank" className="text-zinc-800 hover:text-zinc-900 transition-colors">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
-            </a>
-          </div>
-          <span className="hidden md:block text-zinc-300">|</span>
-          <a href="#booking-form" onClick={() => setMenuOpen(false)} className="bg-blue-500 text-white px-5 py-3 rounded-full text-xs font-semibold tracking-widest uppercase hover:bg-blue-400 transition-colors">
-            {t.booking_btn}
+      <header className={styles.header}>
+        <nav className={styles.nav} aria-label="Main navigation">
+          <a href="#top" className={styles.logo} onClick={closeMenu}>
+            <Image src={LOGO} alt="E-TARIO" width={1927} height={263} sizes="150px" />
           </a>
-        </div>
+          <button
+            type="button"
+            className={styles.menuBtn}
+            aria-expanded={menuOpen}
+            aria-controls="site-links"
+            aria-label={menuOpen ? h.menu_close : h.menu_open}
+            onClick={() => setMenuOpen(!menuOpen)}
+          >
+            {menuOpen ? h.media.close : h.menu}
+          </button>
+          <div id="site-links" className={`${styles.navlinks} ${menuOpen ? styles.open : ""}`}>
+            <a href="#media" onClick={closeMenu}>{h.nav.media}</a>
+            <a href="#artist" onClick={closeMenu}>{h.nav.artist}</a>
+            <a href="#experience" onClick={closeMenu}>{h.nav.experience}</a>
+            <span className={styles.navSep} aria-hidden="true" />
+            <Link href="/services">{h.nav.services}</Link>
+            <Link href="/formations">{h.nav.pass}</Link>
+            <Link href="/shop">{h.nav.shop}</Link>
+            <div className={styles.lang} role="group" aria-label="Language">
+              <button type="button" aria-pressed={lang === "fr"} onClick={() => setLang("fr")}>FR</button>
+              <span aria-hidden="true">/</span>
+              <button type="button" aria-pressed={lang === "en"} onClick={() => setLang("en")}>EN</button>
+            </div>
+            <a href="#contact" className={`${styles.button} ${styles.solidDark} ${styles.navBooking}`} onClick={closeMenu}>{h.nav.booking}</a>
+          </div>
+        </nav>
+      </header>
 
-        {/* Bio */}
-        <p className="text-zinc-500 text-sm md:text-base leading-relaxed max-w-4xl mt-6 md:mt-8 text-center" style={{ background: "rgba(245,239,228,0.80)", backdropFilter: "blur(6px)", WebkitBackdropFilter: "blur(6px)", borderRadius: 16, padding: "24px 32px" }}>
-          <span style={{color: '#1A1410', fontSize: '1.1rem', fontWeight: 600}}>{t.bio.highlight}</span>
-          <br /><br />
-          <span dangerouslySetInnerHTML={{__html: t.bio.p1}} />
-          <br /><br />
-          <span dangerouslySetInnerHTML={{__html: t.bio.p2}} />
-          <br /><br />
-          <span dangerouslySetInnerHTML={{__html: t.bio.p3}} />
-        </p>
+      <main id="main">
+        {/* Hero */}
+        <section id="top" className={styles.hero}>
+          <div className={styles.heroPhoto}>
+            <Image src="/epk/sunset-portrait.jpg" alt={h.hero.alt} fill preload sizes="(max-width: 650px) 100vw, 70vw" className={`${styles.cover} ${styles.heroImg}`} />
+          </div>
+          <div className={`${styles.wrap} ${styles.heroInner}`}>
+            <div className={`${styles.heroLogo} ${styles.rise} ${styles.d1}`}>
+              <Image src={LOGO} alt="E-TARIO" width={1927} height={263} sizes="390px" />
+            </div>
+            <h1 className={`${styles.heroTitle} ${styles.rise} ${styles.d2}`}>
+              {h.hero.line1}
+              <span>{h.hero.line2}</span>
+            </h1>
+            <p className={`${styles.heroSub} ${styles.rise} ${styles.d3}`}>{h.hero.sub}</p>
+            <div className={`${styles.heroActions} ${styles.rise} ${styles.d4}`}>
+              <a className={`${styles.button} ${styles.solid}`} href="#media">{h.hero.cta_music}</a>
+              <a className={styles.button} href="#contact">{h.hero.cta_booking}</a>
+            </div>
+          </div>
+          <div className={styles.heroBase}>{h.hero.base}</div>
+        </section>
 
-        {/* Timeline — horizontal hover */}
-        {(() => {
-          type TLItem = { period: string; title: string; description: string; bullets: string[] };
-          const items = t.timeline as TLItem[];
-          const activeIdx = tlHover !== null ? tlHover : tlIndex;
-          const active = items[activeIdx];
+        <ul className={styles.strip} aria-label="Genres">
+          {h.genres.map((g) => <li key={g}>{g}</li>)}
+        </ul>
 
-          return (
-            <div style={{ width: "100%", maxWidth: 896, margin: "56px auto 0" }}>
-              <h2 style={{ fontSize: 22, fontWeight: 700, color: "#1A1410", textAlign: "center", marginBottom: 36, letterSpacing: ".04em" }}>{t.timeline_title}</h2>
+        {/* Media */}
+        <section className={styles.section} id="media">
+          <div className={styles.wrap}>
+            <div className={`${styles.sectionTop} ${styles.reveal}`}>
+              <div>
+                <div className={styles.eyebrow}>{h.media.eyebrow}</div>
+                <span className={styles.accent} />
+                <h2 className={styles.h2}>{h.media.title}</h2>
+              </div>
+              <p>{h.media.intro}</p>
+            </div>
 
-              {/* Single card: rail + content */}
-              <div style={{ background: "#DDD0BE", borderRadius: 16, padding: "28px 28px 24px" }}>
-
-                {/* Rail + dots */}
-                <div style={{ position: "relative", marginBottom: 28 }}>
-                  {/* Horizontal line — from first dot centre to last dot centre */}
-                  <div style={{ position: "absolute", left: "calc(5%)", right: "calc(5%)", top: 7, height: 1, background: "#C8BAA4" }} />
-
-                  <div style={{ display: "flex", justifyContent: "space-between", position: "relative" }}>
-                    {items.map((item, i) => {
-                      const isActive = i === activeIdx;
-                      return (
-                        <div
-                          key={item.period}
-                          style={{ display: "flex", flexDirection: "column", alignItems: "center", cursor: "pointer", gap: 10, userSelect: "none" }}
-                          onMouseEnter={() => setTlHover(i)}
-                          onMouseLeave={() => setTlHover(null)}
-                          onClick={() => setTlIndex(i)}
-                        >
-                          {/* Dot */}
-                          <div style={{
-                            width: isActive ? 15 : 10,
-                            height: isActive ? 15 : 10,
-                            borderRadius: "50%",
-                            background: isActive ? "#B8936A" : "#C8BAA4",
-                            boxShadow: isActive ? "0 0 0 4px rgba(184,147,106,0.18)" : "none",
-                            transition: "all 0.18s ease",
-                            marginTop: isActive ? -2 : 0,
-                            flexShrink: 0,
-                          }} />
-                          {/* Period label */}
-                          <span style={{
-                            fontSize: 10,
-                            fontWeight: isActive ? 700 : 500,
-                            letterSpacing: ".08em",
-                            color: isActive ? "#B8936A" : "#9A8E7E",
-                            transition: "color 0.18s ease",
-                            whiteSpace: "nowrap",
-                          }}>{item.period}</span>
-                        </div>
-                      );
-                    })}
-                  </div>
+            <div className={`${styles.mediaGrid} ${styles.reveal}`}>
+              <a className={`${styles.card} ${styles.feature}`} href="https://www.youtube.com/watch?v=Y4scDZipvCU&t=150s" target="_blank" rel="noopener noreferrer" aria-label={h.media.items[0].label}>
+                <Image src="/epk/live-set.jpg" alt={h.media.items[0].alt} fill sizes="(max-width: 900px) 100vw, 58vw" className={styles.cover} />
+                <div className={styles.caption}>
+                  <div><h3>{h.media.items[0].title}</h3><p>{h.media.items[0].meta}</p></div>
+                  <span className={styles.play} aria-hidden="true">▶</span>
                 </div>
-
-                {/* Separator */}
-                <div style={{ height: 1, background: "#C8BAA4", marginBottom: 24 }} />
-
-                {/* Content */}
-                <div>
-                <div key={activeIdx} style={{ animation: "tlFadeIn .2s ease" }}>
-                  <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 12 }}>
-                    <span style={{ fontSize: 11, fontWeight: 700, letterSpacing: ".1em", color: "#B8936A" }}>{active.period}</span>
-                    <div style={{ width: 4, height: 4, borderRadius: "50%", background: "#B8936A", flexShrink: 0 }} />
-                    <span style={{ fontSize: 16, fontWeight: 700, color: "#1A1410" }}>{active.title}</span>
+              </a>
+              <div className={styles.mediaStack}>
+                <a className={`${styles.card} ${styles.small}`} href="https://www.youtube.com/watch?v=i67MKS6Vnz4" target="_blank" rel="noopener noreferrer" aria-label={h.media.items[1].label}>
+                  <Image src="/epk/remix.jpg" alt={h.media.items[1].alt} fill sizes="(max-width: 900px) 100vw, 40vw" className={styles.cover} />
+                  <div className={styles.caption}>
+                    <div><h3>{h.media.items[1].title}</h3><p>{h.media.items[1].meta}</p></div>
+                    <span className={styles.play} aria-hidden="true">▶</span>
                   </div>
-                  {active.description ? (
-                    <p style={{ fontSize: 13, color: "#4A3A2A", lineHeight: 1.7, margin: 0 }}>{active.description}</p>
+                </a>
+                <a className={`${styles.card} ${styles.small}`} href="https://www.instagram.com/p/Dg5ScRTtqAu/" target="_blank" rel="noopener noreferrer" aria-label={h.media.items[2].label}>
+                  <Image src="/epk/martinique.jpg" alt={h.media.items[2].alt} fill sizes="(max-width: 900px) 100vw, 40vw" className={styles.cover} />
+                  <div className={styles.caption}>
+                    <div><h3>{h.media.items[2].title}</h3><p>{h.media.items[2].meta}</p></div>
+                    <span className={styles.play} aria-hidden="true">▶</span>
+                  </div>
+                </a>
+              </div>
+            </div>
+
+            <div className={styles.mediaLinks}>
+              <a href="https://www.youtube.com/@E-TARIO" target="_blank" rel="noopener noreferrer">{h.media.youtube}</a>
+              <a href="https://soundcloud.com/iametario" target="_blank" rel="noopener noreferrer">{h.media.soundcloud}</a>
+            </div>
+
+            <div className={`${styles.more} ${styles.reveal}`}>
+              <h3 className={styles.moreTitle}>{h.media.more_title}</h3>
+              <ul className={styles.moreList}>
+                {MORE.map((item) => {
+                  const open = openMore === item.id;
+                  return (
+                    <li key={item.id} className={styles.moreRow}>
+                      <div className={styles.moreHead}>
+                        <span className={styles.kind}>{h.media.kinds[item.kind]}</span>
+                        <span className={styles.moreName}>
+                          {item.title}
+                          <span className={styles.moreMeta}>{item.meta}</span>
+                        </span>
+                        {item.type === "link" ? (
+                          <a className={styles.mini} href={item.href} target="_blank" rel="noopener noreferrer">{h.media.open_instagram}</a>
+                        ) : (
+                          <button type="button" className={styles.mini} aria-expanded={open} aria-controls={`more-${item.id}`} onClick={() => setOpenMore(open ? null : item.id)}>
+                            {open ? h.media.close : h.media.play}
+                          </button>
+                        )}
+                      </div>
+                      {item.type !== "link" && open && (
+                        <div className={styles.embed} id={`more-${item.id}`}>
+                          <Embed item={item} />
+                        </div>
+                      )}
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        {/* Artist */}
+        <section className={`${styles.section} ${styles.stone}`} id="artist">
+          <div className={`${styles.wrap} ${styles.introGrid}`}>
+            <div className={`${styles.introText} ${styles.reveal}`}>
+              <div className={styles.eyebrow}>{h.artist.eyebrow}</div>
+              <span className={styles.accent} />
+              <h2 className={styles.h2}>{h.artist.title[0]}<br />{h.artist.title[1]}</h2>
+              <p>{h.artist.p1}</p>
+              <p>{h.artist.p2}</p>
+              <p>{h.artist.p3}</p>
+              <div className={styles.quote}>{h.artist.quote[0]}<br /><i>{h.artist.quote[1]}</i></div>
+            </div>
+            <figure className={`${styles.photo} ${styles.reveal}`}>
+              <Image src="/epk/beach-dj.jpg" alt={h.artist.photo_alt} fill sizes="(max-width: 900px) 100vw, 40vw" className={`${styles.cover} ${styles.photoImg}`} />
+            </figure>
+          </div>
+        </section>
+
+        {/* Experience */}
+        <section className={styles.section} id="experience">
+          <div className={styles.wrap}>
+            <div className={`${styles.sectionTop} ${styles.reveal}`}>
+              <div>
+                <div className={styles.eyebrow}>{h.experience.eyebrow}</div>
+                <span className={styles.accent} />
+                <h2 className={styles.h2}>{h.experience.title}</h2>
+              </div>
+              <a className={styles.button} href={PRESSKIT} download>{h.experience.download}</a>
+            </div>
+            <div className={`${styles.highlightGrid} ${styles.reveal}`}>
+              {h.experience.highlights.map((x) => (
+                <div className={styles.highlight} key={x.label}>
+                  <span className={styles.label}>{x.label}</span>
+                  <strong>{x.value}</strong>
+                  <span className={styles.meta}>{x.meta}</span>
+                </div>
+              ))}
+            </div>
+            <div className={`${styles.offers} ${styles.reveal}`}>
+              {h.experience.offers.map((o) => (
+                <article key={o.title}><h3>{o.title}</h3><p>{o.text}</p></article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Journey */}
+        <section className={`${styles.section} ${styles.stone}`} id="journey">
+          <div className={styles.wrap}>
+            <div className={`${styles.sectionTop} ${styles.reveal}`}>
+              <div>
+                <div className={styles.eyebrow}>{h.journey.eyebrow}</div>
+                <span className={styles.accent} />
+                <h2 className={styles.h2}>{t.timeline_title}</h2>
+              </div>
+            </div>
+            <ol className={`${styles.journeyGrid} ${styles.reveal}`}>
+              {timeline.map((s) => (
+                <li className={styles.step} key={s.period}>
+                  <span className={styles.period}>{s.period}</span>
+                  <h3>{s.title}</h3>
+                  {s.description ? (
+                    <p>{s.description}</p>
                   ) : (
-                    <ul style={{ margin: 0, padding: 0, listStyle: "none", display: "flex", flexDirection: "column", gap: 7 }}>
-                      {active.bullets.map((b, j) => {
+                    <ul>
+                      {s.bullets.map((b) => {
                         const [label, ...rest] = b.split(" : ");
-                        const hasLabel = rest.length > 0;
                         return (
-                          <li key={j} style={{ display: "flex", gap: 8, alignItems: "flex-start" }}>
-                            <span style={{ color: "#B8936A", flexShrink: 0, marginTop: 3, fontSize: 8 }}>◆</span>
-                            <span style={{ fontSize: 13, color: "#4A3A2A", lineHeight: 1.65 }}>
-                              {hasLabel ? <><strong style={{ color: "#1A1410" }}>{label}</strong>{" : "}{rest.join(" : ")}</> : b}
-                            </span>
+                          <li key={b}>
+                            {rest.length ? <><strong>{label}</strong> : {rest.join(" : ")}</> : b}
                           </li>
                         );
                       })}
                     </ul>
                   )}
-                </div>
-              </div>
-              </div>
-            </div>
-          );
-        })()}
-
-
-      </section>
-
-      {/* Médias */}
-      {(() => {
-        const mediaItems = [
-          {
-            type: "Audio", color: "#3B82F6", title: "Afro House Selection by E-Tario", subtitle: "2024",
-            content: (active: boolean) => <SoundCloudCard active={active} src="https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/soundcloud%253Atracks%253A2162991717&color=%233b82f6&auto_play=false&hide_related=false&show_comments=false&show_user=false&show_reposts=false&show_teaser=false&visual=false" />,
-          },
-          {
-            type: "Audio", color: "#3B82F6", title: "EDM Club Selection by E-Tario", subtitle: "2025",
-            content: (active: boolean) => <SoundCloudCard active={active} src="https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/soundcloud%253Atracks%253A2273673995&color=%233b82f6&auto_play=false&hide_related=false&show_comments=false&show_user=false&show_reposts=false&show_teaser=false&visual=false" />,
-          },
-          {
-            type: "Vidéo", color: "#818cf8", title: "Peggy Gou – Nanana (E-Tario Remix)", subtitle: "2025",
-            content: (active: boolean) => <YouTubeCard videoId="9x81NCHbXhU" active={active} />,
-          },
-          {
-            type: "Vidéo", color: "#818cf8", title: "Hugel – Movin To The Sun (E-Tario Remix)", subtitle: "2025",
-            content: (active: boolean) => <YouTubeCard videoId="i67MKS6Vnz4" active={active} />,
-          },
-          {
-            type: "Vidéo", color: "#818cf8", title: "Mix House @Mimi Dole", subtitle: "2025",
-            content: (active: boolean) => <YouTubeCard videoId="Y4scDZipvCU" active={active} />,
-          },
-          {
-            type: "Vidéo", color: "#a78bfa", title: "E-Tario @ Almanach Festival", subtitle: "Set Live",
-            content: (active: boolean) => <VideoCard src="https://pub-23c7de8a0b4249ae88f17836c36cce74.r2.dev/videos/extrait-pjanoo-linkin.mp4" active={active} />,
-          },
-          {
-            type: "Interview", color: "#f472b6", title: "E-Tario @ Fun Radio Bourgogne", subtitle: "2026",
-            content: (active: boolean) => <VideoCard src="https://pub-23c7de8a0b4249ae88f17836c36cce74.r2.dev/videos/interview-fun-radio-part1.mp4" active={active} objectPosition="center center" />,
-          },
-          {
-            type: "Instagram", color: "#e1306c", title: "E-Tario en live", subtitle: "2025",
-            content: () => <InstagramCard shortcode="DN-wEyjjGH6" />,
-          },
-        ];
-        return (
-          <section className="w-full pt-12 pb-6 border-t border-zinc-100 overflow-hidden">
-            <div className="flex flex-col items-center mb-8 gap-4">
-              <h2 className="text-2xl font-bold text-zinc-900">Médias</h2>
-              <div className="flex gap-3">
-                <button
-                  onClick={() => setMediaIndex(i => (i - 1 + mediaItems.length) % mediaItems.length)}
-                  className="w-10 h-10 rounded-full border border-zinc-200 bg-zinc-50 flex items-center justify-center text-zinc-400 hover:border-blue-400 hover:text-blue-400 transition-colors shadow-sm"
-                >‹</button>
-                <button
-                  onClick={() => setMediaIndex(i => (i + 1) % mediaItems.length)}
-                  className="w-10 h-10 rounded-full border border-zinc-200 bg-zinc-50 flex items-center justify-center text-zinc-400 hover:border-blue-400 hover:text-blue-400 transition-colors shadow-sm"
-                >›</button>
-              </div>
-            </div>
-            <div
-              className="relative flex items-center justify-center"
-              style={{ height: 280 }}
-              onTouchStart={e => { touchStartX.current = e.touches[0].clientX; }}
-              onTouchEnd={e => {
-                const dx = e.changedTouches[0].clientX - touchStartX.current;
-                if (Math.abs(dx) > 40) {
-                  if (dx < 0) setMediaIndex(i => (i + 1) % mediaItems.length);
-                  else setMediaIndex(i => (i - 1 + mediaItems.length) % mediaItems.length);
-                }
-              }}
-            >
-
-              {/* Cartes */}
-              {mediaItems.map((item, i) => {
-                let offset = i - mediaIndex;
-                const n = mediaItems.length;
-                if (offset > n / 2) offset -= n;
-                if (offset < -n / 2) offset += n;
-                if (Math.abs(offset) > 1) return null;
-                const isActive = offset === 0;
-                const cardW = Math.min(320, vw - 40);
-                const cardOff = Math.min(300, vw - 32);
-                return (
-                  <div
-                    key={i}
-                    onClick={() => !isActive && setMediaIndex(i)}
-                    style={{
-                      position: "absolute",
-                      width: cardW,
-                      transform: `translateX(${offset * cardOff}px) scale(${isActive ? 1 : 0.82})`,
-                      filter: isActive ? "none" : "blur(3px)",
-                      opacity: isActive ? 1 : 0.45,
-                      zIndex: isActive ? 10 : 5,
-                      transition: "all 0.4s cubic-bezier(0.4,0,0.2,1)",
-                      cursor: isActive ? "default" : "pointer",
-                    }}
-                    className="bg-white rounded-3xl overflow-hidden shadow-lg shadow-zinc-200/80 flex flex-col"
-                  >
-                    <div className="h-px w-full flex-shrink-0" style={{ backgroundColor: "#E4DDD1" }} />
-                    <div className="px-5 pt-4 pb-3 flex-shrink-0">
-                      <p className="text-xs uppercase tracking-widest mb-1 text-zinc-400">{item.type}</p>
-                      <p className="text-zinc-900 font-semibold text-base truncate">{item.title}</p>
-                      <p className="text-zinc-400 text-xs mt-0.5">{item.subtitle}</p>
-                    </div>
-                    <div className="flex-1 overflow-hidden">{item.content(isActive)}</div>
-                  </div>
-                );
-              })}
-
-            </div>
-
-            {/* Dots */}
-            <div className="flex justify-center gap-1.5 mt-6">
-              {mediaItems.map((_, i) => (
-                <button key={i} onClick={() => setMediaIndex(i)}
-                  className="w-1.5 h-1.5 rounded-full transition-colors"
-                  style={{ backgroundColor: i === mediaIndex ? "#B8936A" : "#d4d4d8" }}
-                />
+                </li>
               ))}
-            </div>
-          </section>
-        );
-      })()}
-
-      {/* Booking */}
-      <section className="px-6 py-12 md:py-24 max-w-4xl mx-auto w-full">
-        <div className="border-t border-zinc-200 pt-16">
-
-          <div className="text-center mb-14">
-            <p className="text-zinc-400 text-xs uppercase tracking-widest mb-4">{t.booking.label}</p>
-            <h2 className="text-3xl md:text-4xl font-bold mb-3">{t.booking.title}</h2>
-
-            <p className="text-zinc-500 text-base mb-7">{t.booking.subtitle}</p>
-            <a href="#booking-form" className="inline-block bg-blue-500 text-white px-6 py-3 rounded-full text-xs font-semibold tracking-widest uppercase hover:bg-blue-400 transition-colors">
-              {t.booking.cta}
-            </a>
+            </ol>
           </div>
+        </section>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-16">
-            <div className="border border-zinc-200 rounded-2xl px-7 py-8">
-              <p className="text-zinc-900 font-semibold mb-3">{t.booking.card1_title}</p>
-              <p className="text-zinc-500 text-sm leading-relaxed">{t.booking.card1_text}</p>
-            </div>
-            <div className="border border-zinc-200 rounded-2xl px-7 py-8">
-              <p className="text-zinc-900 font-semibold mb-3">{t.booking.card2_title}</p>
-              <p className="text-zinc-500 text-sm leading-relaxed">{t.booking.card2_text}</p>
-            </div>
-            <div className="border border-zinc-200 rounded-2xl px-7 py-8">
-              <p className="text-zinc-900 font-semibold mb-3">{t.booking.card3_title}</p>
-              <p className="text-zinc-500 text-sm leading-relaxed">{t.booking.card3_text}</p>
-            </div>
-          </div>
-
-          <div id="booking-form" className="max-w-lg mx-auto">
-            {bookingSubmitted ? (
-              <div className="border border-zinc-200 px-8 py-12 text-center">
-                <p className="text-blue-500 font-semibold mb-2">{t.booking.success_title}</p>
-                <p className="text-zinc-400 text-sm">{t.booking.success_text}</p>
+        {/* Contact */}
+        <section className={styles.contact} id="contact">
+          <div className={`${styles.wrap} ${styles.contactGrid}`}>
+            <div className={styles.reveal}>
+              <div className={styles.eyebrow}>{h.contact.eyebrow}</div>
+              <span className={styles.accent} />
+              <h2>{h.contact.title[0]}<span>{h.contact.title[1]}</span></h2>
+              <p className={styles.lead}>{h.contact.sub}</p>
+              <div className={styles.contactList}>
+                <a href="mailto:contact@iametario.com"><span className={styles.kind}>{h.contact.email}</span><span>contact@iametario.com</span></a>
+                <a href="tel:+33641147758"><span className={styles.kind}>{h.contact.phone}</span><span>+33 6 41 14 77 58</span></a>
+                <a href={PRESSKIT} download><span className={styles.kind}>{h.contact.presskit}</span><span>{h.contact.presskit_cta}</span></a>
               </div>
-            ) : (
-              <form onSubmit={handleBooking} className="flex flex-col gap-0">
-                <input
-                  type="text"
-                  placeholder={t.booking.form_name}
-                  value={bookingNom}
-                  onChange={e => setBookingNom(e.target.value)}
-                  required
-                  className="border border-zinc-200 border-b-0 px-5 py-4 text-sm text-zinc-900 placeholder-zinc-400 focus:outline-none focus:border-blue-400 transition-colors bg-zinc-50"
-                />
-                <input
-                  type="email"
-                  placeholder={t.booking.form_email}
-                  value={bookingEmail}
-                  onChange={e => setBookingEmail(e.target.value)}
-                  required
-                  className="border border-zinc-200 border-b-0 px-5 py-4 text-sm text-zinc-900 placeholder-zinc-400 focus:outline-none focus:border-blue-400 transition-colors bg-zinc-50"
-                />
-                <input
-                  type="text"
-                  placeholder={t.booking.form_date}
-                  value={bookingDate}
-                  onChange={e => setBookingDate(e.target.value)}
-                  className="border border-zinc-200 border-b-0 px-5 py-4 text-sm text-zinc-900 placeholder-zinc-400 focus:outline-none focus:border-blue-400 transition-colors bg-zinc-50"
-                />
-                <textarea
-                  placeholder={t.booking.form_message}
-                  value={bookingMessage}
-                  onChange={e => setBookingMessage(e.target.value)}
-                  rows={5}
-                  required
-                  className="border border-zinc-200 px-5 py-4 text-sm text-zinc-900 placeholder-zinc-400 focus:outline-none focus:border-blue-400 transition-colors resize-none bg-zinc-50"
-                />
-                <div className="flex flex-col items-start gap-3 mt-6">
-                  <button
-                    type="submit"
-                    disabled={bookingLoading}
-                    className="border border-zinc-900 text-zinc-900 px-7 py-3 text-xs font-semibold tracking-widest uppercase hover:bg-zinc-900 hover:text-white transition-colors disabled:opacity-40"
-                  >
-                    {bookingLoading ? t.booking.form_sending : t.booking.form_submit}
-                  </button>
-                  <div className="flex items-center gap-3">
-                    <a href="https://drive.google.com/uc?export=download&id=1arBCB3lIxc3WMxNI-0ysMbxHshVbkRhB" target="_blank" className="flex items-center gap-1.5 text-zinc-400 text-xs hover:text-zinc-600 transition-colors">
-                      <span>🇫🇷</span> {t.booking.presskit}
-                    </a>
-                    <span className="text-zinc-200">·</span>
-                    <a href="https://drive.google.com/uc?export=download&id=1EMQiTEdGsh3BnQioadN4WMm7lvgkDejq" target="_blank" className="flex items-center gap-1.5 text-zinc-400 text-xs hover:text-zinc-600 transition-colors">
-                      <span>🇬🇧</span> Press kit
-                    </a>
-                  </div>
-                </div>
-              </form>
-            )}
-          </div>
-        </div>
-      </section>
-      <Footer />
+              <div className={styles.socials}>
+                {SOCIALS.map((s) => <a key={s.name} href={s.href} target="_blank" rel="noopener noreferrer">{s.name}</a>)}
+              </div>
+            </div>
 
-    </main>
+            <div className={`${styles.formWrap} ${styles.reveal}`}>
+              {status === "ok" ? (
+                <div className={styles.formOk} role="status">
+                  <strong>{t.booking.success_title}</strong>
+                  <p>{t.booking.success_text}</p>
+                </div>
+              ) : (
+                <>
+                  <h3 className={styles.formTitle}>{h.contact.form_title}</h3>
+                  <form className={styles.form} onSubmit={submit}>
+                    <div className={styles.field}>
+                      <label htmlFor="b-nom">{t.booking.form_name}</label>
+                      <input id="b-nom" type="text" value={nom} onChange={(e) => setNom(e.target.value)} required autoComplete="name" />
+                    </div>
+                    <div className={styles.field}>
+                      <label htmlFor="b-email">{t.booking.form_email}</label>
+                      <input id="b-email" type="email" value={email} onChange={(e) => setEmail(e.target.value)} required autoComplete="email" />
+                    </div>
+                    <div className={styles.field}>
+                      <label htmlFor="b-type">{t.booking.form_type}</label>
+                      <select id="b-type" value={type} onChange={(e) => setType(e.target.value)} required>
+                        <option value="" disabled></option>
+                        {typeOptions.map((o) => <option key={o} value={o}>{o}</option>)}
+                      </select>
+                    </div>
+                    <div className={styles.field}>
+                      <label htmlFor="b-date">{t.booking.form_date}</label>
+                      <input id="b-date" type="text" value={date} onChange={(e) => setDate(e.target.value)} />
+                    </div>
+                    <div className={styles.field}>
+                      <label htmlFor="b-msg">{t.booking.form_message}</label>
+                      <textarea id="b-msg" rows={4} value={message} onChange={(e) => setMessage(e.target.value)} required />
+                    </div>
+                    <div className={styles.formActions}>
+                      <button type="submit" className={`${styles.button} ${styles.solid}`} disabled={status === "sending"}>
+                        {status === "sending" ? t.booking.form_sending : t.booking.form_submit}
+                      </button>
+                      {status === "error" && <p className={styles.formNote} role="alert">{h.contact.form_error}</p>}
+                    </div>
+                  </form>
+                </>
+              )}
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer className={styles.footer}>
+        <div className={styles.wrap}>
+          <a href="#top" className={`${styles.logo} ${styles.logoLight}`}>
+            <Image src={LOGO} alt="E-TARIO" width={1927} height={263} sizes="118px" />
+          </a>
+          <nav className={styles.footerLinks} aria-label="Footer">
+            <Link href="/services">{h.nav.services}</Link>
+            <Link href="/formations">{h.nav.pass}</Link>
+            <Link href="/shop">{h.nav.shop}</Link>
+            <Link href="/contact">{h.footer.contact_page}</Link>
+          </nav>
+          <span>{h.footer.tagline} · © E-TARIO</span>
+        </div>
+      </footer>
+    </div>
   );
 }
