@@ -106,14 +106,13 @@ export const fr = {
     },
     genres: ["House", "Funky House", "Nu Disco", "French Touch", "Répertoire open-format"],
     whois: {
-      eyebrow: "En 30 secondes",
+      eyebrow: "En vidéo",
       title: ["Who is", "E-Tario"],
-      text: "Mes meilleures expériences live, des clubs aux festivals, en trente secondes.",
+      text: "Mes meilleures expériences live, des clubs aux festivals, en moins de 30 secondes.",
       note: "Après le sunset, l'énergie du club et du festival.",
       play: "Lancer la vidéo",
       play_label: "Lancer la vidéo Who is E-Tario",
       frame_title: "Who is E-Tario — vidéo de présentation",
-      instagram: "Voir sur Instagram",
     },
     media: {
       eyebrow: "Médias",

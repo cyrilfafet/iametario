@@ -108,14 +108,13 @@ export const en: Translations = {
     },
     genres: ["House", "Funky House", "Nu Disco", "French Touch", "Open-format repertoire"],
     whois: {
-      eyebrow: "In 30 seconds",
+      eyebrow: "On video",
       title: ["Who is", "E-Tario"],
-      text: "My best live experiences, from clubs to festivals, in thirty seconds.",
+      text: "My best live experiences, from clubs to festivals, in under 30 seconds.",
       note: "After the sunset, the energy of the club and the festival.",
       play: "Play the video",
       play_label: "Play the Who is E-Tario video",
       frame_title: "Who is E-Tario — introduction video",
-      instagram: "View on Instagram",
     },
     media: {
       eyebrow: "Media",

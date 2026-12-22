@@ -176,15 +176,15 @@
   background: radial-gradient(closest-side, rgba(213, 142, 76, .22), transparent);
   pointer-events: none;
 }
-.whoisGrid { position: relative; display: grid; grid-template-columns: 1.15fr minmax(300px, 420px); align-items: center; gap: 8vw; }
+.whoisGrid { position: relative; display: grid; grid-template-columns: 1.15fr minmax(300px, 400px); align-items: center; gap: 8vw; }
 .whoisTitle { font-size: clamp(3.2rem, 7.6vw, 7.6rem); font-weight: 500; line-height: .95; letter-spacing: -.055em; }
 .whoisTitle span { display: block; color: var(--orange-light); }
 .whoisLead { max-width: 470px; margin-top: 26px; font-size: 1.2rem; line-height: 1.5; color: #e8e5de; }
 .whoisNote { max-width: 470px; margin-top: 12px; color: #a9a79f; }
 .whoisActions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 34px; }
 
-.player { position: relative; width: 100%; aspect-ratio: 5 / 7.6; background: #050505; border: 1px solid #3a3b36; box-shadow: 0 30px 80px rgba(0, 0, 0, .45); }
-.playerFrame { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: #000; }
+.player { position: relative; width: 100%; aspect-ratio: 1080 / 1922; background: #050505; border: 1px solid #3a3b36; box-shadow: 0 30px 80px rgba(0, 0, 0, .45); }
+.playerFrame { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: #000; object-fit: contain; }
 .poster {
   position: absolute;
   inset: 0;
@@ -200,8 +200,9 @@
   color: #fff;
   cursor: pointer;
 }
-.posterWho { font-size: clamp(1.1rem, 2.2vw, 1.6rem); font-weight: 300; letter-spacing: .34em; text-indent: .34em; }
-.posterLogo { display: block; width: 78%; line-height: 0; }
+.posterShade { position: absolute; inset: 0; background: linear-gradient(0deg, rgba(5, 5, 5, .78), rgba(5, 5, 5, .38) 55%, rgba(5, 5, 5, .5)); }
+.posterWho { position: relative; font-size: clamp(1.1rem, 2.2vw, 1.6rem); font-weight: 300; letter-spacing: .34em; text-indent: .34em; }
+.posterLogo { position: relative; display: block; width: 78%; line-height: 0; }
 .posterLogo img { width: 100%; height: auto; filter: brightness(0) invert(1); }
 .posterPlay {
   position: absolute;
@@ -418,7 +419,7 @@
   .section, .contact { padding: 80px 0; }
   .whois { padding: 80px 0; }
   .whoisGrid { grid-template-columns: 1fr; gap: 48px; }
-  .player { max-width: 440px; }
+  .player { max-width: 400px; }
   .feature { min-height: 450px; }
   .small { min-height: 220px; }
   .introGrid { gap: 5vw; }

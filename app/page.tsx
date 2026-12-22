@@ -9,9 +9,9 @@ import { CONTACT, LOGO, PRESSKIT, SOCIALS } from "@/components/site/data";
 import ui from "@/components/site/ui.module.css";
 import styles from "./home.module.css";
 
-/** Vidéo « Who is E-Tario » (reel Instagram, 30 s). */
-const WHOIS_URL = "https://www.instagram.com/p/DN-wEyjjGH6/";
-const WHOIS_EMBED = `${WHOIS_URL}embed/`;
+/** Vidéo « Who is E-Tario » (fichier optimisé, format vertical 9:16). */
+const WHOIS_VIDEO = "/epk/who-is-etario.mp4";
+const WHOIS_POSTER = "/epk/who-is-etario-poster.jpg";
 
 const SC_PARAMS = "&color=%23d58e4c&auto_play=true&hide_related=false&show_comments=false&show_user=false&show_reposts=false&show_teaser=false&visual=false";
 const sc = (id: string) => `https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/soundcloud%253Atracks%253A${id}${SC_PARAMS}`;
@@ -161,21 +161,24 @@ export default function Home() {
                     <span aria-hidden="true">▶&nbsp;&nbsp;</span>{h.whois.play}
                   </button>
                 )}
-                <a className={ui.btn} href={WHOIS_URL} target="_blank" rel="noopener noreferrer">{h.whois.instagram}</a>
               </div>
             </div>
             <div className={`${styles.player} ${styles.reveal}`}>
               {whoisOn ? (
-                <iframe
+                <video
                   className={styles.playerFrame}
-                  src={WHOIS_EMBED}
-                  title={h.whois.frame_title}
-                  allow="autoplay; encrypted-media; fullscreen; picture-in-picture"
-                  allowFullScreen
-                  scrolling="no"
+                  src={WHOIS_VIDEO}
+                  poster={WHOIS_POSTER}
+                  controls
+                  autoPlay
+                  playsInline
+                  preload="metadata"
+                  aria-label={h.whois.frame_title}
                 />
               ) : (
                 <button type="button" className={styles.poster} onClick={() => setWhoisOn(true)} aria-label={h.whois.play_label}>
+                  <Image src={WHOIS_POSTER} alt="" fill sizes="(max-width: 900px) 90vw, 420px" className={styles.cover} />
+                  <span className={styles.posterShade} aria-hidden="true" />
                   <span className={styles.posterWho} aria-hidden="true">WHO IS</span>
                   <span className={styles.posterLogo}>
                     <Image src={LOGO} alt="" width={1927} height={263} sizes="340px" />
