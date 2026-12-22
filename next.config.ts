@@ -7,6 +7,7 @@ const nextConfig: NextConfig = {
     "/api/invoices": ["./assets/**/*"],
   },
   turbopack: {},
+  images: { qualities: [75, 90] },
   async redirects() {
     return [
       { source: "/perform", destination: "/", permanent: true },

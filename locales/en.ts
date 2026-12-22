@@ -48,7 +48,7 @@ export const en: Translations = {
       bullets: [
         "Remix & Radio: Peggy Gou remix hits +70k plays, aired on TV/Radio (ZuTv) and played by international DJs.",
         "Ibiza & Debut Single: First original release \"Your Stage\" and a spot on the Amani Ibiza lineup.",
-        "Key figures: 1,500 sets milestone, 500k+ views on social media.",
+        "Key figures: 1,500 sets milestone.",
       ],
     },
     {
@@ -56,7 +56,7 @@ export const en: Translations = {
       title: "Premium Anchoring",
       description: "",
       bullets: [
-        "Residency at Bal'tazar (Dijon) and rollout of the Phlegmatic DJ identity on outdoor stages and premium residencies.",
+        "Residency at Bal'tazar (Dijon) and rollout on outdoor stages and premium residencies.",
       ],
     },
   ],
@@ -148,7 +148,7 @@ export const en: Translations = {
       download: "Download press kit",
       highlights: [
         { label: "Live experience", value: "1,500+", meta: "DJ sets since 2014" },
-        { label: "Residencies", value: "Club Med", meta: "Artist · Caribbean & Alps" },
+        { label: "Club Med Artist", value: "Club Med", meta: "Artist · Caribbean & Alps" },
       ],
       lists: [
         { label: "Selected support acts", items: ["INNA", "Willy William", "Djibril Cissé"] },

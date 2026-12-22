@@ -139,7 +139,7 @@ export default function Home() {
             </div>
           </div>
           <div className={styles.heroPhoto}>
-            <Image src="/epk/sunset-portrait-hd.jpg" alt={h.hero.alt} fill preload sizes="(max-width: 760px) 100vw, 45vw" className={`${styles.cover} ${styles.heroImg}`} />
+            <Image src="/epk/sunset-portrait-hd.jpg" alt={h.hero.alt} fill preload quality={90} sizes="(max-width: 760px) 100vw, 900px" className={`${styles.cover} ${styles.heroImg}`} />
           </div>
         </section>
 

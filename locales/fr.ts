@@ -46,7 +46,7 @@ export const fr = {
       bullets: [
         "Remix & Radios : Le remix de Peggy Gou atteint +70k plays, diffusé sur les ondes TV/Radios (ZuTv) et joué par des DJs internationaux.",
         "Ibiza & Premier Single : Premier release original « Your Stage » et passage sur le line-up Amani à Ibiza.",
-        "Chiffres clés : Cap des 1500 sets franchi, +500k vues sur les réseaux sociaux.",
+        "Chiffres clés : cap des 1500 sets franchi.",
       ],
     },
     {
@@ -54,7 +54,7 @@ export const fr = {
       title: "L'Ancrage Premium",
       description: "",
       bullets: [
-        "Résidence au Bal'tazar (Dijon) et déploiement de l'identité Phlegmatic DJ sur les scènes outdoor et résidences haut de gamme.",
+        "Résidence au Bal'tazar (Dijon) et déploiement sur les scènes outdoor et résidences haut de gamme.",
       ],
     },
   ],
@@ -146,7 +146,7 @@ export const fr = {
       download: "Télécharger le press kit",
       highlights: [
         { label: "Expérience live", value: "1 500+", meta: "Sets DJ depuis 2014" },
-        { label: "Résidences", value: "Club Med", meta: "Artist · Caraïbes & Alpes" },
+        { label: "Club Med Artist", value: "Club Med", meta: "Artist · Caraïbes & Alpes" },
       ],
       lists: [
         { label: "Premières parties sélectionnées", items: ["INNA", "Willy William", "Djibril Cissé"] },
