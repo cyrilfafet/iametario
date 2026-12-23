@@ -55,13 +55,13 @@ export default function Partenaires() {
           <p className="text-xs font-semibold tracking-widest uppercase" style={{ color: "#B8936A" }}>Contact</p>
           <div className="flex flex-col gap-3">
             <a
-              href="https://instagram.com/iametario"
+              href="https://www.instagram.com/etario_music/"
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center gap-3 text-sm text-zinc-700 hover:text-zinc-900 transition-colors"
             >
               <span className="text-zinc-400 w-20 text-xs uppercase tracking-widest">Instagram</span>
-              @iametario
+              @etario_music
             </a>
             <a
               href="tel:+33641147758"
